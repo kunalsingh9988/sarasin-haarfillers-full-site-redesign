@@ -16,6 +16,7 @@ from bs4 import BeautifulSoup, Comment
 
 from blog_content import POSTS, TREATMENT
 from women_page import render_treatment
+from scope_design import PRIORITY_PATHS, apply_site_design
 from media_content import (ARCHIVE_RESULT_PHOTOS, BEVEREN_PHOTOS, BEVEREN_RECEPTION, BEVEREN_TOUR, BEVEREN_WAITING,
                            CLIENT_CLIPS, CLIENT_MEDIA, CLIPS, IMAGE_ALT, RESULT_PHOTOS,
                            VIDEO_DESCRIPTIONS)
@@ -29,7 +30,7 @@ ASSETS.mkdir(parents=True, exist_ok=True)
 BASE = "https://www.haarfillers.com"
 PUBLIC_SITE = "https://haarfillers-complete-redesign.vercel.app"
 BOOK = "https://booking.sarasinclinic.com/appointment/locations?strict_subcategory_id=58"
-PRIORITY = {"/", "/mannen/", "/vrouwen/", "/voor-en-na/", "/prijzen/", "/faq/", "/sarasin-clinic/", "/sarasin-clinic/gent/", "/sarasin-clinic/beveren/", "/sarasin-clinic/ons-team/", "/reviews/", "/videos/"}
+PRIORITY = PRIORITY_PATHS
 TREATMENT_ZONES = (
     ("Kleine zone", "1 handpalm · 1 ml", "€210", "https://www.haarfillers.com/wp-content/uploads/2022/06/SarasinClinic_hairfiller_tekening-zone1-200x249-1.png"),
     ("Middelgrote zone", "2 handpalmen · 2 ml", "€310", "https://www.haarfillers.com/wp-content/uploads/2022/06/SarasinClinic_hairfiller_tekening-zone2-200x249-1.png"),
@@ -892,6 +893,10 @@ def blog_pages():
 
 
 def page_html(page, library):
+    return apply_site_design(_page_html(page, library), page["path"])
+
+
+def _page_html(page, library):
     if page.get("redirect"):
         dest = escape(page["redirect"])
         return f'<!doctype html><html lang="nl-BE"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={dest}"><meta name="robots" content="noindex"><title>Afspraak boeken | Sarasin Clinic</title></head><body><p>Je wordt doorgestuurd naar de boekingspagina. <a href="{dest}">Open de boekingspagina</a>.</p></body></html>'

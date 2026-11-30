@@ -1,0 +1,271 @@
+/* Pages in the quotation use the same spacing, colours and reading rhythm as the treatment pages. */
+:where(.scope-priority, .scope-reading, .scope-policy) {
+  --scope-width: 1440px;
+  --scope-spacing: clamp(52px, 7vw, 112px);
+  --scope-line: #d9ddd5;
+  --scope-mint: #e5eeea;
+}
+:is(.scope-priority, .scope-reading, .scope-policy) .hero.editorial-hero {
+  width: min(var(--scope-width), calc(100% - 2 * var(--site-gutter)));
+  margin-inline: auto;
+  padding: clamp(20px, 4vw, 62px) 0 clamp(28px, 4vw, 56px);
+  gap: clamp(22px, 4vw, 68px);
+  grid-template-columns: minmax(0, .45fr) minmax(0, .55fr);
+}
+:is(.scope-priority, .scope-reading, .scope-policy) .hero.editorial-hero-text { grid-template-columns: minmax(0, 1fr); }
+:is(.scope-priority, .scope-reading, .scope-policy) .editorial-hero.hero h1 {
+  font-family: Manrope, sans-serif;
+  font-weight: 500;
+  font-size: clamp(35px, 5vw, 72px);
+  text-wrap: balance;
+}
+:is(.scope-priority, .scope-reading) .editorial-hero-media {
+  border: 0;
+  padding: 0;
+  max-width: none;
+  background: transparent;
+}
+:is(.scope-priority, .scope-reading) .editorial-hero-media img {
+  height: auto;
+  width: 100%;
+  aspect-ratio: 1.39;
+  object-fit: contain;
+  background: #efebe3;
+}
+:is(.route-sarasin-clinic, .route-sarasin-clinic-gent, .route-sarasin-clinic-beveren, .route-reviews, .route-prijzen, .route-faq) .editorial-hero-media img {
+  object-fit: cover;
+}
+.route-sarasin-clinic-ons-team .editorial-hero-media img {
+  background: var(--scope-mint);
+  padding: clamp(8px, 2vw, 28px);
+}
+.scope-priority .editorial-hero-media figcaption { margin: 8px 0 0; }
+
+.scope-jumps {
+  position: sticky;
+  top: 0;
+  z-index: 19;
+  background: var(--paper);
+  border-block: 1px solid var(--scope-line);
+}
+.scope-jumps > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(14px, 4vw, 52px);
+  width: min(var(--scope-width), calc(100% - 2 * var(--site-gutter)));
+  margin-inline: auto;
+}
+.scope-jumps a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  color: var(--forest);
+  font-size: clamp(13px, 1.2vw, 15px);
+  font-weight: 700;
+  text-decoration: none;
+}
+.scope-jumps a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+.scope-priority main [id]:not(dialog) { scroll-margin-top: 76px; }
+.scope-priority .article-aside { top: 72px; }
+.scope-priority :is(.feature-module, .home-videos, [id="haarfiller-artsen"]) {
+  padding-block: var(--scope-spacing);
+}
+.scope-priority .module-heading h2 {
+  max-width: 23ch;
+  font-weight: 500;
+  letter-spacing: -.04em;
+}
+.scope-priority .module-heading > p:not(.section-kicker) { max-width: 60ch; }
+.scope-priority .module-heading .section-kicker,
+.scope-priority .location-details .section-kicker { display: none; }
+.scope-priority :is(.places-grid, .location-layout, .doctor-profiles, .topic-grid, .review-mosaic, .price-grid) {
+  gap: clamp(14px, 2.5vw, 34px);
+}
+.scope-priority .price-module { background: #fff; }
+.scope-priority .price-module .price-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.scope-priority .price-module .price-grid .price-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  align-items: start;
+  align-content: start;
+  border: 1px solid var(--scope-line);
+  background: var(--paper);
+  padding: clamp(16px, 3vw, 35px);
+}
+.scope-priority .price-module .price-card img {
+  width: 86px;
+  height: 92px;
+  margin: 0 0 12px;
+  object-fit: contain;
+}
+.scope-priority .price-module .price-card h3 { margin-top: 4px; }
+.scope-priority .results-module {
+  background: #18352d;
+  color: #fff;
+}
+.scope-priority .results-module :is(h2, p) { color: inherit; }
+.scope-priority .results-module a:focus-visible { outline-color: #fff; }
+.scope-priority .results-module .result-disclosure {
+  background: #24443a;
+  border-color: #577365;
+  color: inherit;
+}
+.scope-priority .results-module .result-disclosure summary { color: inherit; }
+.scope-priority .results-module .comparison-labels { background: #24443a; }
+.scope-priority .places-module, .scope-priority .review-feature { background: var(--scope-mint); }
+.scope-priority :is(.places-grid, .topic-grid) a img { aspect-ratio: 1.6; object-fit: cover; }
+.scope-priority .location-photos { background: var(--scope-mint); }
+.scope-priority .location-photos img { object-fit: cover; }
+.scope-priority .location-details { background: #fff; border: 1px solid var(--scope-line); }
+.scope-priority .doctor-profiles > * {
+  min-width: 0;
+  border-color: var(--scope-line);
+}
+.scope-priority.route-videos .video-preview-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: row;
+  grid-auto-columns: auto;
+  overflow: visible;
+  gap: clamp(14px, 2.5vw, 32px);
+}
+.scope-priority.route-videos .video-preview { min-width: 0; }
+.scope-priority.route-videos .video-preview-media img { object-fit: contain; }
+
+.scope-reading .editorial-hero.hero h1 { font-size: clamp(33px, 4vw, 61px); max-width: 25ch; }
+.scope-reading .editorial-hero-media img { aspect-ratio: 1.5; }
+:is(.scope-reading, .scope-policy) .article-shell {
+  padding-top: 8px;
+  padding-bottom: var(--scope-spacing);
+  border-top: 1px solid var(--scope-line);
+}
+:is(.scope-reading, .scope-policy, .scope-priority) .article-shell > :is(.breadcrumb, .article-lead, .article-grid) {
+  max-width: var(--scope-width);
+  margin-inline: auto;
+}
+:is(.scope-reading, .scope-policy) .article-grid .source-content {
+  max-width: 80ch;
+  font-size: clamp(16px, 1.27vw, 19px);
+  line-height: 1.68;
+}
+:is(.scope-reading, .scope-policy) .article-grid:not(:has(.article-aside)) .source-content { margin-inline: auto; }
+:is(.scope-reading, .scope-policy) .source-content :is(h2, h3, h4) { color: var(--forest); text-wrap: pretty; }
+:is(.scope-reading, .scope-policy) .source-content blockquote {
+  margin: 24px 0;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: var(--radius-detail);
+  background: var(--scope-mint);
+}
+:is(.scope-reading, .scope-policy) .source-content img { max-width: 100%; height: auto; }
+:is(.scope-reading, .scope-policy) .source-content iframe { max-width: 100%; }
+:is(.scope-reading, .scope-policy) .source-content :is(pre, code) { overflow-wrap: anywhere; white-space: pre-wrap; }
+.scope-policy .hero.editorial-hero { padding-block: clamp(33px, 6vw, 84px); }
+.scope-policy .editorial-hero.hero h1 { max-width: 20ch; }
+.scope-policy .hero-actions .button-text { min-height: 44px; }
+.reading-question {
+  border-block-start: 1px solid var(--scope-line);
+  padding-block: 12px;
+}
+.reading-question:last-child { border-block-end: 1px solid var(--scope-line); }
+.scope-priority .reading-question summary {
+  cursor: pointer;
+  display: block;
+  position: relative;
+  padding: 8px 30px 8px 0;
+  list-style: none;
+  color: var(--forest);
+  min-height: 44px;
+}
+.reading-question summary::-webkit-details-marker { display: none; }
+.scope-priority .reading-question summary::after {
+  content: '+';
+  position: absolute;
+  right: 5px;
+  top: 8px;
+}
+.scope-priority .reading-question[open] summary::after { content: '−'; }
+.scope-priority .source-content .reading-question h3 { margin: 0; font-size: clamp(17px, 2vw, 23px); }
+
+.site-footer .footer-top {
+  grid-template-columns: minmax(0, 1.45fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 4vw, 58px);
+  padding-bottom: clamp(28px, 5vw, 62px);
+}
+.site-footer :is(.footer-top, .footer-directory, .footer-bottom) { max-width: 1440px; margin-inline: auto; }
+.site-footer :is(.footer-top, .footer-directory) ul { list-style: none; margin: 0; padding: 0; }
+.site-footer .footer-top a { display: inline-flex; min-height: 36px; margin: 0; align-items: center; }
+.site-footer .footer-top h2 { margin-bottom: 8px; }
+.site-footer .footer-directory {
+  margin-bottom: 20px;
+  border-block: 1px solid #80958a70;
+}
+.site-footer .footer-directory summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+  padding: 4px 2px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.footer-directory summary::-webkit-details-marker { display: none; }
+.footer-directory summary span {
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.footer-directory[open] summary span { transform: rotate(225deg); }
+.footer-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 14px 0 28px;
+  gap: 26px 40px;
+}
+.footer-directory-grid h3 { margin: 0 0 8px; font-size: 17px; color: #fff; }
+.footer-directory-grid a {
+  display: block;
+  padding-block: 6px;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-decoration-color: #a3b4a980;
+  text-underline-offset: 3px;
+}
+.site-footer a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.site-footer :focus-visible { outline-color: #fff; }
+
+@media (max-width: 900px) {
+  .scope-priority.route-videos .video-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-footer .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-footer .footer-top > :first-child { grid-column: 1 / -1; }
+  .footer-directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  :is(.scope-priority, .scope-reading, .scope-policy) .hero.editorial-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  :is(.scope-priority, .scope-reading, .scope-policy) .editorial-hero.hero h1 { font-size: clamp(34px, 8.7vw, 48px); }
+  .scope-priority main [id]:not(dialog) { scroll-margin-top: 112px; }
+  .scope-priority .article-aside { top: auto; }
+  .scope-jumps > div { justify-content: space-between; column-gap: 10px; }
+  .scope-jumps a { min-height: 42px; }
+  .scope-priority .price-module .price-grid { grid-template-columns: minmax(0, 1fr); }
+  .scope-priority .price-module .price-grid .price-card {
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+  }
+  .scope-priority .price-module .price-card img { width: 72px; margin: 0; }
+}
+@media (max-width: 520px) {
+  .scope-priority.route-videos .video-preview-grid,
+  .footer-directory-grid { grid-template-columns: minmax(0, 1fr); }
+}
