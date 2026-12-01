@@ -1,0 +1,210 @@
+:root {
+  --hair-light: #ecf3ed;
+  --hair-sage: #dceadf;
+  --hair-deep: #18392f;
+  --hair-line: #b8cfc2;
+}
+
+.desktop-nav { gap: clamp(10px, 1.4vw, 24px); }
+.desktop-nav .hair-shop-nav, .hair-shop-mobile {
+  border: 1px solid var(--hair-line);
+  border-radius: var(--radius-pill);
+  background: var(--hair-light);
+  color: var(--hair-deep);
+  padding: 8px 12px;
+}
+:is(.desktop-nav .hair-shop-nav,.hair-shop-mobile):hover { background: var(--hair-sage); color: var(--hair-deep); }
+.hair-shop-mobile { display: none; }
+.mobile-nav-link[href="https://www.sarasin.shop/"] { background: var(--hair-sage); }
+
+@media (max-width: 1160px) {
+  .site-header { gap: 8px; }
+  .hair-shop-mobile {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    margin-inline-start: auto;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+.route-home .home-hero { background: var(--hair-light); }
+.route-home .home-concerns,
+.route-home .quick-facts,
+.route-home .home-essentials { background: var(--hair-light); }
+.route-home .home-prices,
+.route-home .home-clinic { background: var(--hair-sage); }
+.route-home .process-feature { background: var(--hair-deep); color: #fff; }
+.route-home .process-feature :is(h2, h3, p, strong, .inline-link, .process-step-copy) { color: inherit; }
+.route-home .process-feature a:focus-visible { outline-color: #fff; }
+.route-home .process-feature .process-step { border-color: #77958a; }
+.scope-priority :is(.topics-module,.places-module,.review-feature) { background: var(--hair-sage); }
+.scope-priority :is(.editorial-hero-media img,.location-photos) { background: var(--hair-light); }
+.scope-priority .price-module .price-grid .price-card { background: var(--hair-light); }
+
+.women-feature {
+  --wf-mint: var(--hair-sage);
+  --wf-line: var(--hair-line);
+}
+.women-feature .wf-concerns,
+.women-feature .wf-pricing,
+.women-feature .wf-longevity { background: var(--hair-light); }
+.women-feature .wf-facts,
+.women-feature .wf-journey,
+.women-feature .wf-reviews { background: var(--hair-sage); }
+.women-feature .wf-science { background: var(--hair-sage); }
+.wf-journey .wf-section-head > .wf-link { margin-top: 9px; }
+
+.hair-feedback-wrap {
+  width: min(1440px, calc(100% - 2 * var(--site-gutter)));
+  margin-inline: auto;
+}
+.hair-guide-page .hero.editorial-hero {
+  width: min(1440px, calc(100% - 2 * var(--site-gutter)));
+  grid-template-columns: minmax(0,.45fr) minmax(0,.55fr);
+  margin-inline: auto;
+  padding: clamp(20px,4vw,62px) 0 clamp(30px,4vw,58px);
+}
+.hair-guide-page .editorial-hero-media { background: var(--hair-sage); border: 0; padding: 0; }
+.hair-guide-page .editorial-hero-media img { height: auto; width: 100%; aspect-ratio: 1.39; object-fit: contain; }
+.hair-guide-page main [id] { scroll-margin-top: 76px; }
+.hair-guide-page .scope-jumps { --scope-width: 1440px; --scope-line: var(--hair-line); }
+.hair-guide-section, .hair-shop { padding-block: clamp(45px, 7vw, 102px); }
+.hair-feedback-copy { max-width: 65ch; }
+.hair-feedback-copy h2 {
+  margin: 0;
+  max-width: 21ch;
+  font: 500 clamp(32px, 4.5vw, 60px)/1.08 Manrope,sans-serif;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.hair-feedback-copy p { margin: 15px 0 0; font-size: clamp(16px,1.4vw,20px); line-height: 1.6; }
+.hair-feedback-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 25px; }
+.hair-feedback-actions .inline-link { margin: 0; padding-block: 10px; }
+
+.hair-journey { background: var(--hair-light); }
+.hair-journey-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.08fr);
+  align-items: center;
+  gap: clamp(23px,6vw,95px);
+  margin-top: clamp(24px,5vw,58px);
+}
+.hair-journey-wheel {
+  display: grid;
+  position: relative;
+  grid-template: repeat(3,1fr) / repeat(3,1fr);
+  place-items: center;
+  isolation: isolate;
+  list-style: none;
+  aspect-ratio: 1;
+  width: min(100%, 490px);
+  padding: 0;
+  margin: 0 auto;
+}
+.hair-journey-wheel::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: 15%;
+  border: 1px solid #8fad9d;
+  border-radius: 50%;
+}
+.hair-journey-wheel::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 28%;
+  border-radius: 50%;
+  background: url("/assets/clinic-media/beveren-onthaal.webp") center / cover;
+}
+.hair-journey-wheel li:nth-child(1) { grid-area: 1 / 2; }
+.hair-journey-wheel li:nth-child(2) { grid-area: 2 / 3; }
+.hair-journey-wheel li:nth-child(3) { grid-area: 3 / 2; }
+.hair-journey-wheel li:nth-child(4) { grid-area: 2 / 1; }
+.hair-journey-wheel a {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  align-items: center;
+  max-width: 100%;
+  padding: 5px;
+  background: var(--hair-light);
+  color: var(--hair-deep);
+  font-size: clamp(12px,1.35vw,17px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  text-align: center;
+}
+.hair-journey-wheel a span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--hair-deep);
+  color: #fff;
+}
+.hair-journey-wheel a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
+.hair-journey-steps { margin: 0; padding: 0; list-style: none; }
+.hair-journey-steps li {
+  border-top: 1px solid var(--hair-line);
+  padding: 16px 12px;
+}
+.hair-journey-steps li:target { background: #fff; }
+.hair-journey-steps h3 { margin: 0 0 5px; font-size: 20px; color: var(--hair-deep); }
+.hair-journey-steps p { margin: 0; font-size: 16px; line-height: 1.58; }
+.hair-guide-split, .hair-shop-split {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  align-items: center;
+  gap: clamp(22px,7vw,100px);
+}
+.hair-suitability { background: var(--hair-deep); color: #f0f9f3; }
+.hair-suitability a { color: inherit; }
+.hair-suitability a:focus-visible { outline-color: #fff; }
+.hair-suitability figure { margin: 0; }
+.hair-suitability figure img { border-radius: var(--radius-media); width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.hair-suitability figcaption { margin-top: 8px; font-size: 13px; }
+.hair-education { background: var(--hair-sage); }
+.hair-animation-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(15px,3vw,34px); margin-top: 25px; }
+.follicle-video { margin: 0; min-width: 0; }
+.follicle-video video { display: block; width: 100%; height: auto; max-width: 100%; border-radius: var(--radius-media); background: var(--hair-light); }
+.follicle-video strong { display: block; font-size: 18px; margin-bottom: 4px; }
+.follicle-video figcaption { font-size: 15px; line-height: 1.5; padding: 9px 0 0; }
+.hair-causes { margin-top: 44px; }
+.hair-causes h3, .hair-upcoming h3 { font: 600 clamp(24px,2.75vw,34px)/1.16 Manrope,sans-serif; margin: 0 0 12px; }
+.hair-causes dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; margin: 0; }
+.hair-causes dl div { padding-top: 14px; border-top: 1px solid var(--hair-line); }
+.hair-causes dt { font-weight: 700; font-size: 18px; }
+.hair-causes dd { margin: 6px 0 0; line-height: 1.55; }
+.hair-secondary-source { margin-left: 20px; }
+.hair-medication { background: var(--paper); }
+.hair-medicine-list { margin-top: 26px; max-width: 78ch; }
+.hair-medicine-list details { padding: 12px 0; border-top: 1px solid var(--hair-line); }
+.hair-medicine-list details:last-child { border-bottom: 1px solid var(--hair-line); }
+.hair-medicine-list summary { min-height: 34px; font-weight: 700; font-size: 19px; cursor: pointer; }
+.hair-medicine-list p { margin: 8px 0 5px; line-height: 1.62; }
+.hair-guide-sources { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.hair-shop { background: var(--hair-light); color: var(--hair-deep); }
+.hair-shop-split { grid-template-columns: minmax(0,1fr) minmax(0,.8fr); }
+.hair-shop-split img { width: min(100%,440px); justify-self: center; height: auto; border-radius: var(--radius-media); }
+.hair-upcoming { margin-top: 36px; }
+.hair-upcoming > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.hair-upcoming article { background: var(--hair-sage); padding: 18px; border-radius: var(--radius-detail); }
+.hair-upcoming h4 { margin: 0 0 6px; font-size: 18px; }
+.hair-upcoming p { margin: 0; font-size: 15px; }
+
+@media (max-width: 750px) {
+  .hair-guide-page .hero.editorial-hero, .hair-journey-layout, .hair-guide-split, .hair-shop-split,
+  .hair-animation-grid, .hair-causes dl, .hair-upcoming > div { grid-template-columns: minmax(0,1fr); }
+  .hair-guide-page .editorial-hero-media img { aspect-ratio: 1.5; }
+  .hair-guide-page main [id] { scroll-margin-top: 108px; }
+  .hair-guide-jumps a { min-height: 40px; }
+  .hair-journey-wheel { width: min(100%, 338px); }
+  .hair-causes dl { gap: 15px; }
+}

@@ -17,6 +17,7 @@ from bs4 import BeautifulSoup, Comment
 from blog_content import POSTS, TREATMENT
 from women_page import render_treatment
 from scope_design import PRIORITY_PATHS, apply_site_design
+from hair_feedback import apply_hair_feedback
 from media_content import (ARCHIVE_RESULT_PHOTOS, BEVEREN_PHOTOS, BEVEREN_RECEPTION, BEVEREN_TOUR, BEVEREN_WAITING,
                            CLIENT_CLIPS, CLIENT_MEDIA, CLIPS, IMAGE_ALT, RESULT_PHOTOS,
                            VIDEO_DESCRIPTIONS)
@@ -893,7 +894,8 @@ def blog_pages():
 
 
 def page_html(page, library):
-    return apply_site_design(_page_html(page, library), page["path"])
+    route = page["path"]
+    return apply_hair_feedback(apply_site_design(_page_html(page, library), route), route)
 
 
 def _page_html(page, library):

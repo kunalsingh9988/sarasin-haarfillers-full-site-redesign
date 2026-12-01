@@ -2,7 +2,7 @@ const menuToggle = document.querySelector('.menu-toggle');
 const mobileMenu = document.querySelector('#mobile-menu');
 
 if (menuToggle && mobileMenu) {
-  const mobileViewport = window.matchMedia('(max-width: 950px)');
+  const mobileViewport = window.matchMedia('(max-width: 1160px)');
   const setOpen = (open, restoreFocus = false) => {
     mobileMenu.hidden = !open;
     menuToggle.setAttribute('aria-expanded', String(open));
@@ -12,7 +12,8 @@ if (menuToggle && mobileMenu) {
 
   const isInside = (target) => mobileMenu.contains(target) || menuToggle.contains(target);
   const current = [...mobileMenu.querySelectorAll('.mobile-nav-link')].find((link) => {
-    return location.pathname === link.pathname || location.pathname.startsWith(link.pathname);
+    return link.origin === location.origin &&
+      (location.pathname === link.pathname || location.pathname.startsWith(link.pathname));
   });
   if (current) current.setAttribute('aria-current', current.pathname === location.pathname ? 'page' : 'location');
 

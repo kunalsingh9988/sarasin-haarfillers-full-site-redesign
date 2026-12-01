@@ -26,10 +26,16 @@ The redesign lives at `/vrouwen/` and `/mannen/`. `women_page.py` renders both p
 
 ## Image provenance
 
-The authentic results, clinic interior, treatment video, original Karen portrait and real product photography come from the existing Sarasin assets. The follicle diagram is Henry Vandyke Carter's public-domain plate 944, stored as a WebP. [Gray’s Anatomy illustration](https://commons.wikimedia.org/wiki/File:Gray944.png).
+The authentic results, clinic interior, treatment video, original Karen portrait and real product photography come from the existing Sarasin assets. The follicle section uses the original schematic 3D clips rendered by `tools/render_follicles.py`. The clips illustrate the growth cycle and gradual thinning. The product photo comes from the active Sarasin collagen listing. [Sarasin collagen product](https://www.sarasin.shop/products/collageen).
+
+## Stock footage for review
+
+- Follicle and scalp anatomy close-up, available in landscape HD and 4K. [Shutterstock clip 4009675781](https://www.shutterstock.com/video/clip-4009675781-high-quality-3d-animation-showing-close-up-view-hair).
+- Stylised scalp and hair-growth sequence, 9 seconds in 4K. Its description includes hair removal, so view the full sequence for medical fit before licensing. [Shutterstock clip 1081930406](https://www.shutterstock.com/video/clip-1081930406-3d-render-animation-macro-level-skin-structure-stages).
 
 ## Clinic review before publication
 
 - Confirm initial sessions and maintenance. The existing treatment copy says 3–4 initial sessions roughly two weeks apart, followed by maintenance every 3–6 months. The existing FAQ says to repeat treatment every few months initially. Both passages are retained for review.
 - Confirm the treatment timeline, preparation and aftercare summaries, and inherited efficacy and suitability wording. The existing SEO description also contains strong efficacy wording and has been preserved.
+- Confirm the two-minute injection estimate, how same-visit treatment is offered, and the treatment and medication wording.
 - Confirm whether the Dutch clinical videos need a caption track. The primary video has a visible description and native controls.

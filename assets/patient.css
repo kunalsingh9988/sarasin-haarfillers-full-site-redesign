@@ -119,7 +119,7 @@ body .closing .button-primary { box-shadow: inset 0 0 0 1px #b9cabf; }
 .route-sarasin-clinic-beveren .location-photos img { aspect-ratio: auto; }
 .closing img { object-position: center; }
 
-@media (max-width: 950px) {
+@media (max-width: 1160px) {
   .desktop-nav, .header-cta { display: none; }
   .site-header { height: 66px; }
   .doctor-profiles { grid-template-columns: minmax(0, 1fr); }
