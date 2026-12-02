@@ -26,18 +26,18 @@ PRODUCTS_IN_DEVELOPMENT = (
 STEPS = (
     ("wat-je-merkt", "Wat je merkt", "Mijn haar wordt dunner, ik verlies meer haar en ik zie mijn hoofdhuid beter door mijn haar heen."),
     ("het-haarconsult", "Het haarconsult", "We bespreken wanneer je de verandering voor het eerst merkte. Je behandelaar bekijkt je hoofdhuid en haar, bespreekt mogelijke oorzaken en legt uit welke vervolgstap bij je past."),
-    ("eerste-behandeling", "Eerste behandeling", "Is Hairfiller passend en geef je toestemming? Dan kan de eerste behandeling tijdens hetzelfde bezoek plaatsvinden. Volgens de clinic duurt het injecteren zelf ongeveer twee minuten. De totale afspraak kan langer duren door het gesprek, het onderzoek en de voorbereiding."),
-    ("opvolging", "Nazorg en opvolging", "De prikjes kunnen kort gevoelig zijn. Vaak zijn er weinig zichtbare sporen, al kunnen roodheid, kleine prikpuntjes of zwelling tijdelijk voorkomen. Je krijgt nazorgadvies en bespreekt of opvolging nodig is."),
+    ("eerste-behandeling", "Eerste behandeling", "Is Hairfiller passend en geef je toestemming? Als er aansluitend tijd beschikbaar is, kan de eerste behandeling tijdens hetzelfde bezoek plaatsvinden. Volgens de clinic duurt het injecteren zelf ongeveer twee minuten. De totale afspraak kan langer duren door het gesprek, het onderzoek en de voorbereiding."),
+    ("opvolging", "Nazorg en opvolging", "De prikjes zijn meestal goed te verdragen en kunnen kort gevoelig zijn. Vaak zijn er weinig zichtbare sporen, al kunnen roodheid, kleine prikpuntjes of zwelling tijdelijk voorkomen. Je krijgt nazorgadvies en bespreekt of opvolging nodig is."),
 )
 
 
 def animation(name, label, summary):
     return f'''<figure class="follicle-video">
-        <video controls playsinline preload="none" width="768" height="480" poster="{MEDIA}{name}.webp" aria-label="{escape(label)}">
+        <video controls playsinline preload="none" width="768" height="480" poster="{MEDIA}{name}.webp" aria-label="{escape(label)}" aria-describedby="{name}-beschrijving">
           <source src="{MEDIA}{name}.mp4" type="video/mp4">
           <a href="{MEDIA}{name}.mp4">Bekijk de 3D-animatie</a>
         </video>
-        <figcaption><strong>{escape(label)}</strong><span>{escape(summary)}</span></figcaption>
+        <figcaption><strong>{escape(label)}</strong><span id="{name}-beschrijving">{escape(summary)}</span></figcaption>
     </figure>'''
 
 
