@@ -177,6 +177,22 @@ def _replace_anatomy(soup):
         longevity.append(link)
 
 
+def _update_treatment_reference(soup):
+    if suitability := soup.select_one("#wie + ul"):
+        suitability.li.string = "Hairfiller kan een optie zijn bij dunner wordend haar op zones waar nog haar aanwezig is. De arts beoordeelt tijdens het consult of de behandeling past."
+    if mechanism := soup.select_one("#overbehandeling + h3"):
+        mechanism.string = "Wat is het doel van Hairfiller?"
+        mechanism.find_next_sibling("p").string = (
+            "Hairfiller wordt in de hoofdhuid geïnjecteerd op plekken waar het haar dunner is geworden. "
+            "Het doel is om het bestaande haar te ondersteunen. Als het omliggende haar dikker wordt, kan het meer van de hoofdhuid bedekken. "
+            "In volledig kale zones groeit door Hairfiller geen nieuw haar."
+        )
+    if diagram := soup.select_one('figure a[href$="/Dr_Cyj_hairfiller-haargroei.png"]'):
+        link = soup.new_tag("a", href="#haaruitval-uitgelegd", attrs={"class": "inline-link"})
+        link.string = "Bekijk de 3D-animaties over het haarzakje"
+        diagram.find_parent("figure").replace_with(link)
+
+
 def apply_hair_feedback(html, route):
     """Apply this revision to freshly built and checked-in pages."""
     soup = BeautifulSoup(html, "html.parser")
@@ -211,6 +227,7 @@ def apply_hair_feedback(html, route):
         soup.body["class"] = [*soup.body.get("class", []), "hair-guide-page"]
         book = hero.select_one(".button-primary")["href"]
         hero.insert_after(BeautifulSoup(treatment_journey(book), "html.parser"))
+        _update_treatment_reference(soup)
         if not soup.select_one('script[type="application/ld+json"]'):
             schema = soup.new_tag("script", type="application/ld+json")
             schema.string = json.dumps({
