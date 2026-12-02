@@ -105,7 +105,7 @@
 .hair-journey-wheel {
   display: grid;
   position: relative;
-  grid-template: repeat(3,1fr) / repeat(3,1fr);
+  grid-template: 27% minmax(0, 1fr) 27% / 27% minmax(0, 1fr) 27%;
   place-items: center;
   isolation: isolate;
   list-style: none;
@@ -118,6 +118,7 @@
   content: '';
   position: absolute;
   pointer-events: none;
+  z-index: -2;
   inset: 15%;
   border: 1px solid #8fad9d;
   border-radius: 50%;
@@ -127,10 +128,12 @@
   position: absolute;
   pointer-events: none;
   z-index: -1;
-  inset: 28%;
+  grid-area: 2 / 2 / 3 / 3;
+  inset: 4px;
   border-radius: 50%;
   background: url("/assets/clinic-media/beveren-onthaal.webp") center / cover;
 }
+.hair-journey-wheel li { min-width: 0; }
 .hair-journey-wheel li:nth-child(1) { grid-area: 1 / 2; }
 .hair-journey-wheel li:nth-child(2) { grid-area: 2 / 3; }
 .hair-journey-wheel li:nth-child(3) { grid-area: 3 / 2; }
@@ -149,6 +152,7 @@
   line-height: 1.25;
   text-decoration: none;
   text-align: center;
+  overflow-wrap: anywhere;
 }
 .hair-journey-wheel a span {
   display: grid;
