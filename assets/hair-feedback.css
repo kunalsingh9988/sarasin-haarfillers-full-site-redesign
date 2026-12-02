@@ -71,16 +71,11 @@
   width: min(1440px, calc(100% - 2 * var(--site-gutter)));
   margin-inline: auto;
 }
-.hair-guide-page .hero.editorial-hero {
-  width: min(1440px, calc(100% - 2 * var(--site-gutter)));
-  grid-template-columns: minmax(0,.45fr) minmax(0,.55fr);
-  margin-inline: auto;
-  padding: clamp(20px,4vw,62px) 0 clamp(30px,4vw,58px);
-}
-.hair-guide-page .editorial-hero-media { background: var(--hair-sage); border: 0; padding: 0; }
-.hair-guide-page .editorial-hero-media img { height: auto; width: 100%; aspect-ratio: 1.39; object-fit: contain; }
+.hair-guide-page .hero.editorial-hero { grid-template-columns: minmax(0,.45fr) minmax(0,.55fr); }
+.hair-guide-page .editorial-hero-media { background: transparent; border: 0; padding: 0; }
+.hair-guide-page .editorial-hero-media img { height: auto; width: 100%; object-fit: contain; }
 .hair-guide-page main [id] { scroll-margin-top: 76px; }
-.hair-guide-page .scope-jumps { --scope-width: 1440px; --scope-line: var(--hair-line); }
+.hair-guide-page .scope-jumps { --scope-width: var(--guide-width); --scope-line: var(--hair-line); }
 .hair-guide-section, .hair-shop { padding-block: clamp(45px, 7vw, 102px); }
 .hair-feedback-copy { max-width: 65ch; }
 .hair-feedback-copy h2 {
@@ -229,9 +224,82 @@
 @media (max-width: 750px) {
   .hair-guide-page .hero.editorial-hero, .hair-journey-layout, .hair-guide-split, .hair-shop-split,
   .hair-animation-grid, .hair-causes dl, .hair-upcoming > div { grid-template-columns: minmax(0,1fr); }
-  .hair-guide-page .editorial-hero-media img { aspect-ratio: 1.5; }
   .hair-guide-page main [id] { scroll-margin-top: 108px; }
   .hair-guide-jumps a { min-height: 40px; }
   .hair-journey-wheel { width: min(100%, 338px); }
   .hair-causes dl { gap: 15px; }
+}
+
+.hair-guide-page {
+  --guide-width: 1080px;
+}
+
+.hair-guide-page :is(.hair-feedback-wrap, .hero.editorial-hero, .hair-reference) {
+  width: min(var(--guide-width), calc(100% - 2 * var(--site-gutter)));
+  margin-inline: auto;
+}
+
+.hair-guide-page .hero.editorial-hero {
+  gap: clamp(20px, 4vw, 54px);
+  padding: clamp(24px, 4vw, 48px) 0;
+}
+
+.hair-guide-page .editorial-hero-media {
+  width: min(100%, 230px);
+  justify-self: center;
+}
+
+.hair-guide-page :is(.hair-guide-section, .hair-shop) { padding-block: clamp(32px, 5vw, 64px); }
+.hair-guide-page .hair-journey-layout { gap: clamp(20px, 4vw, 56px); margin-top: 28px; }
+.hair-guide-page .hair-journey-wheel { max-width: 400px; }
+
+.hair-guide-page :is(.hair-guide-split, .hair-shop-split) { gap: clamp(18px, 4vw, 48px); }
+.hair-suitability figure { width: min(100%, 380px); justify-self: center; }
+.hair-guide-page .hair-shop img { width: min(100%, 280px); }
+
+.hair-education .hair-animation-grid { width: min(100%, 820px); }
+
+.hair-guide-page .next-steps { padding-block: clamp(28px, 4vw, 48px); }
+.hair-guide-page .next-steps > :is(h2, div) { max-width: var(--guide-width); margin-inline: auto; }
+.hair-guide-page .next-steps > div { margin-top: 16px; }
+.hair-guide-page .next-card-media { max-height: 160px; }
+.hair-guide-page .closing { min-height: 0; }
+.hair-guide-page .closing > div { padding-block: clamp(32px, 5vw, 60px); }
+
+.hair-reference { margin-block: clamp(24px, 4vw, 42px); }
+.hair-reference > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 10px 0;
+  border-block: 1px solid var(--hair-line);
+  color: var(--hair-deep);
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+.hair-reference > summary::-webkit-details-marker { display: none; }
+.hair-reference > summary::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  margin-inline-end: 4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.hair-reference[open] > summary::after { transform: rotate(225deg); }
+.hair-reference .source-content img { max-height: 280px; width: auto; }
+
+@media (max-width: 750px) {
+  .hair-guide-page .editorial-hero-media { width: min(100%, 140px); }
+  .hair-suitability figure { width: min(100%, 270px); }
+  .hair-guide-page .hair-shop img { width: min(100%, 210px); }
+  .hair-education .hair-animation-grid { max-width: 300px; margin-inline: auto; }
+  .hair-guide-page .next-card-media { max-height: 96px; }
+  .hair-guide-page .closing > img { height: 180px; min-height: 0; }
+  .hair-reference .source-content img { max-height: 230px; }
 }

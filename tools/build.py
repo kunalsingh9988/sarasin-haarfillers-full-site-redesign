@@ -16,7 +16,7 @@ from bs4 import BeautifulSoup, Comment
 
 from blog_content import POSTS, TREATMENT
 from women_page import render_treatment
-from scope_design import PRIORITY_PATHS, apply_site_design
+from scope_design import PRIORITY_PATHS, apply_site_design, footer_navigation, refresh_footer
 from hair_feedback import apply_hair_feedback
 from media_content import (ARCHIVE_RESULT_PHOTOS, BEVEREN_PHOTOS, BEVEREN_RECEPTION, BEVEREN_TOUR, BEVEREN_WAITING,
                            CLIENT_CLIPS, CLIENT_MEDIA, CLIPS, IMAGE_ALT, RESULT_PHOTOS,
@@ -1149,6 +1149,7 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         write_page(target, page_html(page, library))
         index.append({k: page[k] for k in ["path", "title", "source_url", "source_text"]})
+    navigation = footer_navigation(index)
     routes = {p["path"] for p in index}
     clinic_routes = {CLINIC + source: page["path"] for source, page in imported.items()}
     clinic_routes[CLINIC + "/haar-filler-alternatief-haartransplantatie/"] = "/haarfiller-behandeling/"
@@ -1172,7 +1173,8 @@ def main():
     for page in results:
         target = ROOT / page["path"].lstrip("/") / "index.html" if page["path"] != "/" else ROOT / "index.html"
         soup = BeautifulSoup(target.read_text(encoding="utf-8"), "html.parser")
-        changed = enrich_media(soup)
+        changed = refresh_footer(soup, navigation)
+        changed = enrich_media(soup) or changed
         for a in soup.find_all("a", href=True):
             href = a["href"]
             if href in clinic_routes and "clinic-source" not in a.get("class", []):

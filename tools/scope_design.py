@@ -43,7 +43,8 @@ MODULE_IDS = {
 }
 SHOP = "https://www.sarasin.shop/"
 INFO_NAV = (
-    ("/haarfiller-behandeling/", "De behandeling"),
+    ("/haarfiller-behandeling/", "Hoe werkt het?"),
+    ("/afspraak-boeken/", "Afspraak boeken"),
     ("/blog/", "Blog"),
     (SHOP, "Webshop"),
     ("mailto:welcome@sarasinclinic.com", "E-mail"),
@@ -69,30 +70,60 @@ def _links(links):
     return "".join(f'<li><a href="{escape(href)}">{escape(label)}</a></li>' for href, label in links)
 
 
-@lru_cache(maxsize=1)
-def _footer_navigation():
-    groups = "".join(
+def footer_navigation(records):
+    featured = PRIORITY_PATHS | POLICIES.keys() | {path for path, _ in INFO_NAV}
+    categories = {
+        "mannen": "Haarverlies bij mannen",
+        "vrouwen": "Haarverlies bij vrouwen",
+        "haartransplantatie": "Haartransplantatie",
+        "faq": "Vragen over haarverlies",
+        "blog": "Blogartikels",
+        "sarasin-clinic": "Sarasin Clinic",
+        "haarfillers": "Over haarfillers",
+    }
+    groups = {title: [] for title in (*categories.values(), "Kennisbank", "Meer pagina’s")}
+    for item in sorted(records, key=lambda item: item["path"]):
+        path = item["path"]
+        if path in featured:
+            continue
+        if path.startswith("/faq/kennisbank/"):
+            group = "Kennisbank"
+        else:
+            group = categories.get(path.strip("/").split("/")[0], "Meer pagina’s")
+        groups[group].append((path, item["title"].removesuffix(" | Sarasin Clinic")))
+
+    primary = "".join(
         f'<nav aria-label="{label}"><h2>{label}</h2><ul role="list">{_links(links)}</ul></nav>'
         for label, links in (*PRIORITY_GROUPS, ("Meer informatie", INFO_NAV))
     )
-    articles = "".join(
+    directory = "".join(
         f'<div><h3>{label}</h3><ul role="list">{_links(links)}</ul></div>'
-        for label, links in supporting_pages().items()
+        for label, links in groups.items() if links
     )
-    return groups, f'''<details class="footer-directory" id="alle-paginas">
-        <summary>Alle haarartikels <span aria-hidden="true"></span></summary>
-        <div class="footer-directory-grid">{articles}</div>
+    columns = f'''<details class="footer-directory" id="alle-paginas">
+        <summary>Alle pagina’s <span aria-hidden="true"></span></summary>
+        <div class="footer-directory-grid">{directory}</div>
     </details>'''
+    return primary, columns
 
 
-def _refresh_footer(soup):
-    footer = soup.select_one(".site-footer")
-    top = footer.select_one(".footer-top")
+@lru_cache(maxsize=1)
+def _default_footer_navigation():
+    return footer_navigation(json.loads((ROOT / "content-inventory.json").read_text()))
+
+
+def refresh_footer(soup, navigation):
+    top = soup.select_one(".site-footer .footer-top")
+    if not top:
+        return False
+    if directory := soup.select_one(".site-footer .footer-directory"):
+        directory.decompose()
     for old in top.find_all(recursive=False)[1:]:
         old.decompose()
-    groups, directory = _footer_navigation()
-    top.append(BeautifulSoup(groups, "html.parser"))
+    primary, directory = navigation
+    top.append(BeautifulSoup(primary, "html.parser"))
     top.insert_after(BeautifulSoup(directory, "html.parser"))
+    return True
 
 
 def _prepare_questions(soup):
@@ -160,7 +191,7 @@ def apply_site_design(html, route):
     if not soup.select_one(".site-footer") or soup.select_one('link[href="/assets/scope-design.css"]'):
         return html
     soup.head.append(soup.new_tag("link", rel="stylesheet", href="/assets/scope-design.css"))
-    _refresh_footer(soup)
+    refresh_footer(soup, _default_footer_navigation())
 
     priority = route in PRIORITY_PATHS
     supporting = any(route == path for links in supporting_pages().values() for path, _ in links)

@@ -201,6 +201,15 @@ def _update_treatment_reference(soup):
         diagram.find_parent("figure").replace_with(link)
 
 
+def collapse_treatment_reference(soup):
+    if reference := soup.select_one("main > .article-shell"):
+        details = soup.new_tag("details", attrs={"class": "hair-reference"})
+        summary = soup.new_tag("summary")
+        summary.string = "Lees de uitgebreide behandelinformatie"
+        reference.wrap(details)
+        details.insert(0, summary)
+
+
 def apply_hair_feedback(html, route):
     """Apply this revision to freshly built and checked-in pages."""
     soup = BeautifulSoup(html, "html.parser")
@@ -236,6 +245,7 @@ def apply_hair_feedback(html, route):
         book = hero.select_one(".button-primary")["href"]
         hero.insert_after(BeautifulSoup(treatment_journey(book), "html.parser"))
         _update_treatment_reference(soup)
+        collapse_treatment_reference(soup)
         if not soup.select_one('script[type="application/ld+json"]'):
             schema = soup.new_tag("script", type="application/ld+json")
             schema.string = json.dumps({
