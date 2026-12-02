@@ -149,3 +149,32 @@ if (heroResults) {
   controls.hidden = false;
   sync();
 }
+
+document.querySelectorAll('.follicle-video-player').forEach((player) => {
+  const video = player.querySelector('video');
+  const toggle = player.querySelector('button');
+  const label = toggle.dataset.videoLabel;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const play = () => video.play().catch(() => {});
+  const updateLabel = () => {
+    toggle.setAttribute('aria-label', `${video.paused ? 'Speel af' : 'Pauzeer'}: ${label}`);
+  };
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    if (!motion.matches) play();
+  }) : null;
+
+  toggle.addEventListener('click', () => {
+    observer?.disconnect();
+    if (video.paused) play();
+    else video.pause();
+  });
+  video.addEventListener('play', updateLabel);
+  video.addEventListener('pause', updateLabel);
+  updateLabel();
+  toggle.hidden = false;
+
+  if (observer) observer.observe(player);
+  else if (!motion.matches) play();
+});

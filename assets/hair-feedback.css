@@ -188,6 +188,19 @@
 .hair-animation-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(15px,3vw,34px); margin-top: 25px; }
 .follicle-video { margin: 0; min-width: 0; }
 .follicle-video video { display: block; width: 100%; height: auto; max-width: 100%; border-radius: var(--radius-media); background: var(--hair-light); }
+.follicle-video-player { position: relative; }
+.follicle-video-player button {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: var(--radius-media);
+  background: transparent;
+  cursor: pointer;
+}
+.follicle-video-player button:focus-visible {
+  outline: 2px solid var(--hair-deep);
+  outline-offset: 3px;
+}
 .follicle-video strong { display: block; font-size: 18px; margin-bottom: 4px; }
 .follicle-video figcaption { font-size: 15px; line-height: 1.5; padding: 9px 0 0; }
 .hair-causes { margin-top: 44px; }

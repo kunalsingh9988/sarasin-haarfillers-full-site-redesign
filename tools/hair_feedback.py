@@ -31,13 +31,21 @@ STEPS = (
 )
 
 
-def animation(name, label, summary):
-    return f'''<figure class="follicle-video">
-        <video controls playsinline preload="none" width="768" height="480" poster="{MEDIA}{name}.webp" aria-label="{escape(label)}" aria-describedby="{name}-beschrijving">
+def animation(name, label, summary, *, autoplay=False):
+    description_id = f"{name}-beschrijving"
+    playback = 'loop muted' if autoplay else 'controls'
+    video = f'''<video {playback} playsinline preload="none" width="768" height="480" poster="{MEDIA}{name}.webp" aria-label="{escape(label)}" aria-describedby="{description_id}">
           <source src="{MEDIA}{name}.mp4" type="video/mp4">
           <a href="{MEDIA}{name}.mp4">Bekijk de 3D-animatie</a>
-        </video>
-        <figcaption><strong>{escape(label)}</strong><span id="{name}-beschrijving">{escape(summary)}</span></figcaption>
+        </video>'''
+    if autoplay:
+        video = f'''<div class="follicle-video-player">
+          {video}
+          <button type="button" hidden data-video-label="{escape(label)}" aria-describedby="{description_id}"></button>
+        </div>'''
+    return f'''<figure class="follicle-video">
+        {video}
+        <figcaption><strong>{escape(label)}</strong><span id="{description_id}">{escape(summary)}</span></figcaption>
     </figure>'''
 
 
@@ -100,8 +108,8 @@ def treatment_journey(book_href):
         <div class="hair-feedback-copy"><h2>Wat gebeurt er bij het haarzakje?</h2>
         <p>Een haarzakje doorloopt een groeifase, een overgangsfase en een rustfase. Bij erfelijke haaruitval worden de haren die uit sommige haarzakjes groeien geleidelijk fijner.</p></div>
         <div class="hair-animation-grid">
-          {animation("haargroeicyclus", "De haargroeicyclus", "Een haar groeit, stopt met groeien en valt uiteindelijk uit. Daarna kan een nieuwe haar uit hetzelfde haarzakje groeien.")}
-          {animation("folliculaire-miniaturisatie", "Hoe haar geleidelijk fijner wordt", "Bij erfelijke haaruitval kunnen opeenvolgende haren steeds korter en dunner worden.")}
+          {animation("haargroeicyclus", "De haargroeicyclus", "Een haar groeit, stopt met groeien en valt uiteindelijk uit. Daarna kan een nieuwe haar uit hetzelfde haarzakje groeien.", autoplay=True)}
+          {animation("folliculaire-miniaturisatie", "Hoe haar geleidelijk fijner wordt", "Bij erfelijke haaruitval kunnen opeenvolgende haren steeds korter en dunner worden.", autoplay=True)}
         </div>
         <div class="hair-causes">
           <h3>Welke oorzaken van haaruitval zijn er?</h3>
