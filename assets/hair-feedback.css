@@ -52,9 +52,19 @@
 .women-feature .wf-pricing,
 .women-feature .wf-longevity { background: var(--hair-light); }
 .women-feature .wf-facts,
-.women-feature .wf-journey,
 .women-feature .wf-reviews { background: var(--hair-sage); }
 .women-feature .wf-science { background: var(--hair-sage); }
+.women-feature .wf-journey {
+  --wf-line: #729487;
+  background: var(--hair-deep);
+  color: #fff;
+}
+.women-feature .wf-journey :is(h2, h3, .wf-lead, .wf-link, .wf-timeline p, .wf-timeline li > span, figcaption, summary, .wf-disclosure-body a) {
+  color: inherit;
+}
+.women-feature .wf-journey .wf-book { background: var(--hair-light); color: var(--hair-deep); }
+.women-feature .wf-journey .wf-book:hover { background: var(--hair-sage); }
+.women-feature .wf-journey :focus-visible { outline-color: #fff; }
 .wf-journey .wf-section-head > .wf-link { margin-top: 9px; }
 
 .hair-feedback-wrap {
