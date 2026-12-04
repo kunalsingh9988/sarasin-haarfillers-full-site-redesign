@@ -1,0 +1,103 @@
+.home-prices .home-price-card {
+  background: var(--hair-light);
+  border: 1px solid var(--hair-line);
+}
+.home-prices .home-price-card img {
+  width: min(100%, 88px);
+  height: 94px;
+  margin: auto;
+  padding: 8px;
+  object-fit: contain;
+  background: transparent;
+}
+.route-prijzen .editorial-hero .editorial-hero-media {
+  width: min(100%, 265px);
+  justify-self: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.route-prijzen .editorial-hero-media img {
+  height: clamp(168px, 30vw, 275px);
+  object-fit: cover;
+  object-position: 50% 63%;
+}
+.route-prijzen .price-module { padding-block: clamp(30px, 5vw, 60px); }
+.route-prijzen .price-module .module-heading { margin-bottom: 20px; }
+
+.client-archive {
+  width: min(1080px, calc(100% - 2 * var(--site-gutter)));
+  margin: 0 auto 12px;
+}
+.client-archive > summary {
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--hair-line);
+  border-radius: 10px;
+  background: var(--hair-light);
+  color: var(--hair-deep);
+  font-weight: 700;
+  cursor: pointer;
+}
+.client-archive > :is(.article-shell, .wf-section) { margin-top: 10px; }
+.women-feature .client-archive > .wf-section { width: 100%; }
+.women-feature :is(.wf-pricing, .wf-results, .wf-videos) { padding-block: clamp(25px, 4vw, 56px); }
+.client-review-link { padding-block: 24px; }
+.client-review-link h2 { font-size: clamp(24px, 3vw, 34px); }
+
+.clinic-clip-grid, .client-review-quotes, .client-care-grid { display: grid; gap: 16px; }
+.clinic-clip-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.clinic-clip { margin: 0; min-width: 0; }
+.clinic-clip video {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  border-radius: var(--radius-media);
+  background: var(--hair-light);
+  object-fit: contain;
+}
+.clinic-clip figcaption { padding: 10px 0; }
+.clinic-clip p { margin: 4px 0 0; font-size: 15px; line-height: 1.5; }
+.client-care-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 225px); align-items: start; margin-top: 22px; }
+.client-care-grid dl, .client-care-grid dd { margin: 0; }
+.client-care-grid dl > div { border-top: 1px solid var(--hair-line); padding: 12px 0; }
+.client-care-grid dt { font-weight: 700; }
+.client-care-grid dd { margin-top: 4px; max-width: 65ch; line-height: 1.55; }
+
+.client-full-team .source-content figure { margin-block: 20px; }
+.client-full-team .source-content :is(figure, span) > img {
+  width: min(100%, 168px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin-block: 12px;
+}
+
+.client-review-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.client-review-quotes figure { margin: 0; background: var(--paper); border: 1px solid var(--hair-line); border-radius: var(--radius-media); padding: 20px; }
+.client-review-quotes blockquote { margin: 0 0 12px; }
+.client-review-quotes figcaption { font-weight: 700; }
+.client-google-links { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.route-reviews #pagina-informatie { margin-block: 28px; }
+.route-reviews #pagina-informatie .review-mosaic { margin-top: 16px; }
+
+@media (max-width: 760px) {
+  .women-feature .wf-sticky > div { overflow-x: auto; gap: 14px; }
+  .clinic-clip-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(76%, 240px);
+    overflow-x: auto;
+    padding: 0 4px 8px;
+    scroll-snap-type: x proximity;
+  }
+  .clinic-clip-grid .clinic-clip { scroll-snap-align: start; }
+  .clinic-clip video { max-height: 302px; }
+  .home-prices .home-price-card img { min-height: 0; }
+  .client-care-grid, .client-review-quotes { grid-template-columns: 1fr; }
+  .client-care-grid .clinic-clip { max-width: 220px; }
+  .client-full-team .source-content :is(figure, span) > img { width: min(100%, 128px); }
+  .route-prijzen .editorial-hero .editorial-hero-media { width: min(100%, 200px); }
+  .route-prijzen .editorial-hero-media img { height: 168px; }
+  .route-prijzen main [id] { scroll-margin-top: 88px; }
+}
