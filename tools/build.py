@@ -19,6 +19,7 @@ from women_page import render_treatment
 from scope_design import PRIORITY_PATHS, apply_site_design, footer_navigation, refresh_footer
 from hair_feedback import apply_hair_feedback
 from client_feedback import apply_client_feedback
+from supporting_design import apply_supporting_design
 from media_content import (ARCHIVE_RESULT_PHOTOS, BEVEREN_PHOTOS, BEVEREN_RECEPTION, BEVEREN_TOUR, BEVEREN_WAITING,
                            CLIENT_CLIPS, CLIENT_MEDIA, CLIPS, IMAGE_ALT, RESULT_PHOTOS,
                            VIDEO_DESCRIPTIONS)
@@ -1196,6 +1197,7 @@ def main():
             changed = True
         if changed:
             write_page(target, str(soup))
+        apply_supporting_design(target)
     (ROOT / "content-inventory.json").write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
     write_search_files(results)
     print(f"Built {len(results)} routes; downloaded {len(list(ASSETS.iterdir()))} source images")
