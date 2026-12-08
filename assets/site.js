@@ -38,13 +38,9 @@ if (menuToggle && mobileMenu) {
   });
 }
 
-const headings=[...document.querySelectorAll('.source-content h2[id]')];
-if(headings.length&&'IntersectionObserver' in window){const links=[...document.querySelectorAll('.article-aside nav a')];const io=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.style.color=a.hash==='#'+entry.target.id?'#18352d':'');}})},{rootMargin:'-20% 0px -70% 0px'});headings.forEach(h=>io.observe(h));}
-
-const videoGallery = document.querySelector('.home-videos');
-const videoDialog = videoGallery?.querySelector('dialog');
-
-if (videoDialog?.showModal) {
+document.querySelectorAll('.home-videos, .clinic-video-gallery').forEach((videoGallery) => {
+  const videoDialog = videoGallery.querySelector('dialog');
+  if (!videoDialog?.showModal) return;
   const player = videoDialog.querySelector('.video-dialog-player');
   const title = videoDialog.querySelector('h3');
   const source = videoDialog.querySelector('.video-dialog-source');
@@ -57,8 +53,9 @@ if (videoDialog?.showModal) {
 
     event.preventDefault();
     opener = card;
-    title.textContent = card.querySelector('strong').textContent;
-    description.textContent = card.querySelector('.video-preview-description').textContent;
+    const copy = card.closest('figure')?.querySelector('figcaption') || card;
+    title.textContent = copy.querySelector('strong').textContent;
+    description.textContent = copy.querySelector('.video-preview-description').textContent;
     source.href = card.href;
 
     const youtubeId = card.dataset.youtube;
@@ -77,7 +74,7 @@ if (videoDialog?.showModal) {
       media.poster = card.querySelector('img').src;
     }
 
-    document.querySelectorAll(".process-feature video").forEach((video) => video.pause());
+    document.querySelectorAll("main video").forEach((video) => video.pause());
     player.replaceChildren(media);
     videoDialog.showModal();
     if (!youtubeId) media.play().catch(() => {});
@@ -86,9 +83,9 @@ if (videoDialog?.showModal) {
   videoDialog.querySelector('.video-dialog-close').addEventListener('click', () => videoDialog.close());
   videoDialog.addEventListener('close', () => {
     player.replaceChildren();
-    opener?.focus();
+    opener?.focus({ preventScroll: true });
   });
-}
+});
 
 const heroResults = document.querySelector('.home-transformation');
 
@@ -177,4 +174,30 @@ document.querySelectorAll('.follicle-video-player').forEach((player) => {
 
   if (observer) observer.observe(player);
   else if (!motion.matches) play();
+});
+
+document.querySelectorAll('.staff-reviews').forEach((section) => {
+  const rail = section.querySelector('.staff-review-rail');
+  const controls = section.querySelector('.staff-review-controls');
+  const [previous, next] = controls.querySelectorAll('button');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const updateControls = () => {
+    const end = rail.scrollWidth - rail.clientWidth;
+    controls.hidden = end <= 2;
+    previous.disabled = rail.scrollLeft <= 2;
+    next.disabled = rail.scrollLeft >= end - 2;
+  };
+  controls.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-review-step]');
+    if (!button) return;
+    const width = rail.firstElementChild.getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(rail).columnGap);
+    rail.scrollBy({
+      left: Number(button.dataset.reviewStep) * (width + gap),
+      behavior: reducedMotion.matches ? 'instant' : 'smooth',
+    });
+  });
+  rail.addEventListener('scroll', updateControls, { passive: true });
+  window.addEventListener('resize', updateControls);
+  updateControls();
 });

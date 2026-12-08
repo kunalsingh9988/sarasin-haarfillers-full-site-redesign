@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass
 
+from client_feedback import AFTERCARE_BLOG
+
 TREATMENT = "https://sarasinclinic.com/behandelingen/hairfiller/"
 THUISARTS = "https://www.thuisarts.nl/haaruitval/ik-heb-haaruitval-wat-kan-zijn"
 AAD = "https://www.aad.org/public/diseases/hair-loss/insider/begin"
@@ -131,7 +133,7 @@ POSTS = (
     Post(
         "haarfiller-nazorg", "Wanneer mag ik mijn haar wassen na Hairfiller?", "Nazorg",
         "Welke vragen stel je over haar wassen, kleuren en sporten na Hairfiller? Lees wat je vooraf met je behandelaar kunt afspreken.",
-        "Op de behandelpagina adviseert Sarasin Clinic om na Hairfiller 24 uur te wachten met haar wassen. Volg de persoonlijke instructies bij je afspraak als die afwijken. Vraag ook wanneer je je haar weer mag kleuren of stylingproducten mag gebruiken.",
+        AFTERCARE_BLOG,
         "/assets/price-treatment-scalp.webp", "Behandelaar met handschoenen bij de hoofdhuid", "Sarasin Clinic",
         (
             ("Welke afspraken maak je vooraf?",

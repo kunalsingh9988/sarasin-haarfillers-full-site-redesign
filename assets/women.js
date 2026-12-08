@@ -144,7 +144,7 @@
   }
 
   const videoDialog = page.querySelector('.wf-video-dialog');
-  if (typeof videoDialog.showModal === 'function') {
+  if (typeof videoDialog?.showModal === 'function') {
     const showVideo = prepareDialog(videoDialog);
     const nativeVideo = page.querySelector('.wf-primary-video video');
     page.querySelectorAll('[data-youtube]').forEach(card => {
@@ -153,7 +153,7 @@
       card.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        nativeVideo.pause();
+        nativeVideo?.pause();
         const title = card.querySelector('strong').textContent;
         const player = document.createElement('iframe');
         player.title = title;
@@ -168,8 +168,8 @@
     });
   }
 
-  if ('IntersectionObserver' in window) {
-    const mobileBook = page.querySelector('.wf-mobile-book');
+  const mobileBook = page.querySelector('.wf-mobile-book');
+  if (mobileBook && 'IntersectionObserver' in window) {
     const hero = page.querySelector('.wf-hero');
     const closing = page.querySelector('.wf-closing');
     const footer = document.querySelector('.site-footer');

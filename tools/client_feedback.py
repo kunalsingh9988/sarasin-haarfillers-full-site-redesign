@@ -6,13 +6,18 @@ from bs4 import BeautifulSoup
 
 MEDIA = "/assets/hairfiller-dec4/"
 GUIDE = "/haarfiller-behandeling/"
+AFTERCARE_BLOG = ("Was je haar niet op de dag van je Hairfillerbehandeling. Vraag je behandelaar wanneer "
+                  "je je haar weer mag wassen, wanneer je mag sporten en hoe je je hoofdhuid verzorgt.")
 CARE = (
-    ("Op de behandeldag", "Was je haar die dag niet. Volg voor sporten en het aanraken of masseren van je hoofdhuid de instructies van je behandelaar."),
+    ("Op de behandeldag", "Was je haar niet en sport niet op de dag van je behandeling. Volg de instructies van je behandelaar over wanneer je weer mag wassen of sporten en of je je hoofdhuid mag masseren."),
     ("Hoe kan je hoofdhuid aanvoelen?", "Lichte warmte of jeuk kan voorkomen. Neem bij vragen of aanhoudende klachten contact op met de clinic."),
     ("Vervolgsessies", "De tweede sessie wordt doorgaans twee weken na de eerste gepland. Meestal start je met drie tot vier sessies. Meer dan zes sessies worden alleen overwogen als dat nodig is."),
     ("Onderhoud", "Onderhoud wordt vaak om de vier maanden besproken. Afhankelijk van de situatie kan het interval voor vrouwen vijf tot zes maanden zijn en voor mannen drieënhalf tot vier maanden. Je behandelaar stemt het schema op jou af."),
 )
 ZONES = ("/assets/source/da7bea1536.png", "/assets/source/849b45965c.png", "/assets/source/5b34bb13a8.png")
+AFTERCARE_VIDEO = (
+    ("16.24.35", "Voorbereiding en nazorg in beeld", "Sarasin Clinic bespreekt voorbereiding, haar wassen en het hervatten van activiteiten. Volg het nazorgadvies dat je behandelaar persoonlijk meegeeft."),
+)
 VIDEOS = {
     "/mannen/": (
         ("16.27.01", "Hoe de kruin verandert", "Vergelijkingsbeelden van de kruin van een man op verschillende momenten in zijn behandeltraject."),
@@ -22,14 +27,12 @@ VIDEOS = {
     ),
     "/vrouwen/": (
         ("16.16.14", "Haarscheiding in beeld", "Een korte vergelijking van een haarscheiding met een eerdere opname uit oktober 2023."),
+        *AFTERCARE_VIDEO,
         ("16.38.05", "De haarscheiding vergelijken met een voorfoto", "De behandelaar toont een voorfoto op een telefoon en bekijkt de haarscheiding van dezelfde patiënt."),
         ("16.39.16", "Hoe het haar bovenop eruitziet", "De behandelaar houdt het haar opzij om de hoofdhuid te bekijken en toont een eerdere opname ter vergelijking."),
         ("16.40.09", "Voor-en-nabeelden bij een patiënte", "Sarasin Clinic bespreekt beelden van de haarscheiding en hoofdhuid op verschillende momenten."),
     ),
 }
-AFTERCARE_VIDEO = (
-    ("16.24.35", "Voorbereiding en nazorg in beeld", "Sarasin Clinic bespreekt voorbereiding, haar wassen en het hervatten van activiteiten. Volg het nazorgadvies dat je behandelaar persoonlijk meegeeft."),
-)
 REVIEWS = (
     ("Kathleen D.", "Vriendelijke ontvangst! Duidelijke en uitgebreide uitleg gekregen."),
     ("Deborah D.", "On my first visit, I was warmly welcomed and given extensive explanations about the treatments.", "en"),
@@ -107,7 +110,8 @@ def update_audience(soup, route):
     for item in videos.find_all(recursive=False):
         if "wf-section-head" not in item.get("class", []):
             item.decompose()
-    videos.h2.string = "Haaruitval en behandelresultaten in beeld"
+    videos.h2.string = ("Haaruitval, resultaten en nazorg in beeld" if route == "/vrouwen/"
+                        else "Haaruitval en behandelresultaten in beeld")
     videos.append(fragment('<div class="clinic-clip-grid">' + video_cards(VIDEOS[route]) + '</div>').div)
     if nav := sticky.select_one("div"):
         pricing_link = nav.find("a", href="#" + pricing["id"])
@@ -232,3 +236,124 @@ def apply_client_feedback(html, route):
     elif team := soup.select_one("main .article-shell"):
         team["class"].append("client-full-team")
     return str(soup)
+
+
+def compact_price_page(soup):
+    archive = soup.select_one("main > .client-archive")
+    if not archive:
+        return
+    # Preserve the main price jump and the existing treatment-count fragment.
+    archive.replace_with(fragment(f'''<section class="client-price-followup" id="pagina-informatie">
+      <div>
+        <h2 id="section-6">Hoeveel behandelingen heb ik nodig?</h2>
+        <p>De prijs hierboven geldt per sessie. Tijdens je gratis consultatie bespreken we welke zone en hoeveel sessies bij jouw situatie passen.</p>
+      </div>
+      <nav aria-label="Meer over prijzen en behandeling">
+        <a class="inline-link" href="{GUIDE}#nazorg-hairfiller">Bekijk opvolging en onderhoud</a>
+        <a class="inline-link" href="/voor-en-na/">Bekijk voor-en-nafoto’s</a>
+      </nav>
+    </section>''').section)
+    for section in soup.select("main > .next-steps, main > .closing"):
+        section.decompose()
+
+
+def compact_team_profiles(soup):
+    heading = soup.select_one(".client-full-team #section-1")
+    if not heading:
+        return
+    portraits = heading.parent.select(":scope > img")
+    if not portraits:
+        return
+    heading.string = "Maak kennis met het volledige team"
+    grid = soup.new_tag("div", attrs={"class": "client-team-grid"})
+    heading.insert_after(grid)
+    for portrait in portraits:
+        siblings = []
+        for sibling in portrait.next_siblings:
+            if sibling.name in {"img", "h2", "h3"}:
+                break
+            siblings.append(sibling)
+        card = soup.new_tag("div", attrs={"class": "client-team-profile"})
+        copy = soup.new_tag("div")
+        card.append(portrait.extract())
+        for sibling in siblings:
+            copy.append(sibling.extract())
+        if booking := copy.select_one(':scope > a[href*="booking.sarasinclinic.com"]'):
+            copy.append(booking.extract())
+        card.append(copy)
+        grid.append(card)
+
+
+def upgrade_clip_playback(soup, grid):
+    """Use a swipeable poster rail and create the player only after a tap."""
+    section = grid.parent
+    grid.wrap(soup.new_tag("div", attrs={"class": "clinic-video-gallery"}))
+    grid.attrs.update(role="group", tabindex="0", **{"aria-label": "Haarfillervideo’s"})
+    for clip in grid.select(".clinic-clip"):
+        video = clip.video
+        title = clip.figcaption.strong.get_text(strip=True)
+        card = fragment(f'''<a class="video-preview clinic-clip-play" href="{escape(video.source['src'])}"
+              aria-label="{escape('Speel af: ' + title)}">
+              <img src="{escape(video['poster'])}" alt="" width="480" height="854" loading="lazy" decoding="async">
+              <span aria-hidden="true" class="clinic-play-icon">▶</span>
+              </a>''').a
+        video.replace_with(card)
+        for item, cls in [(clip.figcaption.strong, "clinic-clip-title"), (clip.figcaption.p, "video-preview-description")]:
+            item["class"] = [cls]
+    title_id = section.get("id", "clinic-video") + "-player-title"
+    description_id = title_id + "-description"
+    grid.insert_after(fragment(f'''<dialog class="video-dialog" aria-labelledby="{title_id}" aria-describedby="{description_id}">
+      <div class="video-dialog-header"><h3 id="{title_id}"></h3>
+      <button type="button" class="video-dialog-close" aria-label="Sluit video" autofocus>×</button></div>
+      <div class="video-dialog-player"></div>
+      <p class="video-dialog-description" id="{description_id}"></p>
+      <a class="inline-link video-dialog-source" target="_blank" rel="noopener">Open originele video</a>
+    </dialog>''').dialog)
+
+
+def finish_client_feedback(target, root):
+    path = target.parent.relative_to(root)
+    route = f"/{path.as_posix()}/" if path.parts else "/"
+    soup = fragment(target.read_text(encoding="utf-8"))
+    if not soup.main or soup.main.has_attr("data-client-refinements"):
+        return
+    changed = route in {"/prijzen/", "/sarasin-clinic/ons-team/", GUIDE, *VIDEOS}
+    if route == "/prijzen/":
+        compact_price_page(soup)
+    if route == "/sarasin-clinic/ons-team/":
+        compact_team_profiles(soup)
+    if route == GUIDE:
+        rows = soup.select("#nazorg-hairfiller dl > div")
+        for row, (title, text) in zip(rows, CARE):
+            row.dt.string = title
+            row.dd.string = text
+        if clip := soup.select_one(".client-care-grid > .clinic-clip"):
+            clip.wrap(soup.new_tag("div", attrs={"class": "clinic-clip-single"}))
+    for grid in soup.select(".clinic-clip-grid:has(video), .clinic-clip-single:has(video)"):
+        upgrade_clip_playback(soup, grid)
+    if route == "/blog/haarfiller-nazorg/":
+        intro = soup.select_one(".blog-entry-intro p")
+        intro.string = AFTERCARE_BLOG
+        changed = True
+    # Retire specific incompatible legacy advice while keeping the rest of each article.
+    for item in soup.select(".source-content :is(p, li)"):
+        plain = item.get_text(" ", strip=True)
+        if (
+            plain.startswith(("Was je haar de eerste 48 uur na je behandeling niet",
+                              "Zodra de injecties zijn geplaatst, neemt de arts de nazorginstructies met je door."))
+            or (route == "/faq/kennisbank/vrouw/" and plain in {
+                "Was je haar de eerste 24 uur niet", "Vermijd hitte (sauna, zonnebank, hete douche) de eerste 2 dagen",
+                "Geen intensieve sportlessen de eerste 48 uur", "Bescherm je hoofdhuid tegen direct zonlicht",
+            })
+        ):
+            item.clear()
+            item.append(fragment(f'<a href="{GUIDE}#nazorg-hairfiller">Bekijk het actuele nazorgadvies van Sarasin Clinic</a>').a)
+            changed = True
+    if changed:
+        for duplicate in soup.select(".source-content ul:has(li > a[href='/haarfiller-behandeling/#nazorg-hairfiller'])"):
+            items = duplicate.find_all("li", recursive=False)
+            if len(items) > 1 and len({item.get_text(strip=True) for item in items}) == 1:
+                for item in items[1:]:
+                    item.decompose()
+        soup.main["data-client-refinements"] = ""
+        target.write_text(str(soup), encoding="utf-8")

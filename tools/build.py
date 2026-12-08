@@ -16,9 +16,11 @@ from bs4 import BeautifulSoup, Comment
 
 from blog_content import POSTS, TREATMENT
 from women_page import render_treatment
+from editorial_pages import apply_editorial_pages
+from client_release import apply_client_release
 from scope_design import PRIORITY_PATHS, apply_site_design, footer_navigation, refresh_footer
 from hair_feedback import apply_hair_feedback
-from client_feedback import apply_client_feedback
+from client_feedback import apply_client_feedback, finish_client_feedback
 from supporting_design import apply_supporting_design
 from media_content import (ARCHIVE_RESULT_PHOTOS, BEVEREN_PHOTOS, BEVEREN_RECEPTION, BEVEREN_TOUR, BEVEREN_WAITING,
                            CLIENT_CLIPS, CLIENT_MEDIA, CLIPS, IMAGE_ALT, RESULT_PHOTOS,
@@ -458,7 +460,7 @@ def editorial_hero(page, title, desc, photo):
         "/sarasin-clinic/": "Ontvangstbalie van Sarasin Clinic Beveren",
         "/sarasin-clinic/gent/": "Sarasin Clinic Gent",
         "/sarasin-clinic/beveren/": "Wachtruimte van Sarasin Clinic Beveren",
-        "/sarasin-clinic/ons-team/": "Karen Sarasin, esthetisch verpleegkundige",
+        "/sarasin-clinic/ons-team/": "Karen Sarasin, verpleegkundige",
         "/reviews/": "Wachtruimte van Sarasin Clinic Beveren",
         "/videos/": "Beeld uit een behandelvideo van Sarasin Clinic",
     }
@@ -710,8 +712,8 @@ def home_essentials():
 
 def home_clinic():
     locations = [
-        ("Gent", "Sint-Martens-Latem", "/sarasin-clinic/gent/", "/assets/source/92cb20e22b.jpg",
-         "Lichte behandelruimte met een witte behandelstoel bij Sarasin Clinic in Sint-Martens-Latem"),
+        ("Gent", "Sint-Martens-Latem", "/sarasin-clinic/gent/", "/assets/hairfiller-dec4/behandelstoel.webp",
+         "Donkere behandelstoel in een behandelruimte van Sarasin Clinic"),
         ("Beveren", "Regio Antwerpen", "/sarasin-clinic/beveren/", CLIENT_MEDIA + "beveren-wachtruimte-overzicht.webp",
          "Wachtruimte van Sarasin Clinic Beveren met een bank, lage tafel en verlicht Sarasin-monogram"),
     ]
@@ -730,7 +732,7 @@ def home_clinic():
             <h2 id="home-clinic-title">Haarfillers in Gent en Beveren.</h2>
             <p>Bij Sarasin Clinic helpen we vrouwen en mannen met haarverlies. Tijdens een gratis consultatie bespreken we je hoofdhuid, je verwachtingen en de voorbereiding en nazorg.</p>
             <ul class="home-clinic-points">
-                <li>{ui_icon("list-checks")}<span>Meer dan 10 jaar ervaring in esthetische zorg</span></li>
+                <li>{ui_icon("list-checks")}<span>Meer dan 10 jaar ervaring in patiëntenzorg</span></li>
                 <li>{ui_icon("clipboard-list")}<span>Persoonlijk advies in alle privacy</span></li>
             </ul>
             <div class="home-clinic-actions">
@@ -1198,6 +1200,9 @@ def main():
         if changed:
             write_page(target, str(soup))
         apply_supporting_design(target)
+        finish_client_feedback(target, ROOT)
+        apply_editorial_pages(target)
+        apply_client_release(target)
     (ROOT / "content-inventory.json").write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
     write_search_files(results)
     print(f"Built {len(results)} routes; downloaded {len(list(ASSETS.iterdir()))} source images")

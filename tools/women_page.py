@@ -100,6 +100,37 @@ def _result_photos(images):
     return "".join(photos)
 
 
+def render_comparison_gallery(images, title, icon, *, section_id="resultaten",
+                              lead="Bekijk echte voor-en-nafoto’s van Sarasin Clinic.",
+                              expectation_copy="", action=""):
+    return f'''    <section class="wf-section wf-results" id="{escape(section_id)}" aria-labelledby="wf-results-title">
+      <div class="wf-wrap wf-results-layout">
+        <div class="wf-results-copy">
+          <h2 id="wf-results-title">{escape(title)}</h2>
+          <p class="wf-lead">{escape(lead)}</p>
+          <p>Resultaten verschillen per persoon. Tijdens het consult bespreken we wat je in jouw situatie mag verwachten.</p>
+          {expectation_copy}
+        </div>
+        <div class="wf-case-list">{_result_photos(images)}</div>
+        <div class="wf-results-actions">
+          <div class="wf-result-controls" data-gallery-controls hidden>
+            <div class="wf-result-nav">
+              <button class="wf-circle wf-prev" type="button" aria-label="Vorig resultaat">{icon("arrow-right")}</button>
+              <span class="wf-result-count" aria-live="polite"></span>
+              <button class="wf-circle wf-next" type="button" aria-label="Volgend resultaat">{icon("arrow-right")}</button>
+            </div>
+            <div class="wf-thumbnails" role="group" aria-label="Kies een resultaat"></div>
+          </div>
+          {action}
+        </div>
+        <dialog class="wf-dialog wf-photo-dialog" aria-label="Voor-en-nafoto op groot formaat">
+          <div class="wf-dialog-bar"><strong>Voor en na</strong><button class="wf-circle wf-dialog-close" type="button" aria-label="Sluit foto" autofocus>{icon("x")}</button></div>
+          <div class="wf-dialog-body"></div>
+        </dialog>
+      </div>
+    </section>
+'''
+
 def _videos(video_links, icon, poster):
     cards = []
     for link in video_links:
@@ -319,32 +350,8 @@ def render_treatment(body, heading, intro, book, book_label, icon, *, men=False)
         </div>
       </div>
     </section>
-    <section class="wf-section wf-results" id="resultaten" aria-labelledby="wf-results-title">
-      <div class="wf-wrap wf-results-layout">
-        <div class="wf-results-copy">
-          <h2 id="wf-results-title">Haarfiller resultaten bij {audience}</h2>
-          <p class="wf-lead">Bekijk echte voor-en-nafoto’s van Sarasin Clinic.</p>
-          <p>Resultaten verschillen per persoon. Tijdens het consult bespreken we wat je in jouw situatie mag verwachten.</p>
-          {expectation_copy}
-        </div>
-        <div class="wf-case-list">{_result_photos(result_images)}</div>
-        <div class="wf-results-actions">
-          <div class="wf-result-controls" data-gallery-controls hidden>
-            <div class="wf-result-nav">
-              <button class="wf-circle wf-prev" type="button" aria-label="Vorig resultaat">{icon("arrow-right")}</button>
-              <span class="wf-result-count" aria-live="polite"></span>
-              <button class="wf-circle wf-next" type="button" aria-label="Volgend resultaat">{icon("arrow-right")}</button>
-            </div>
-            <div class="wf-thumbnails" role="group" aria-label="Kies een resultaat"></div>
-          </div>
-          {jump('/voor-en-na/', 'Bekijk alle resultaten')}
-        </div>
-        <dialog class="wf-dialog wf-photo-dialog" aria-label="Voor-en-nafoto op groot formaat">
-          <div class="wf-dialog-bar"><strong>Voor en na</strong><button class="wf-circle wf-dialog-close" type="button" aria-label="Sluit foto" autofocus>{icon("x")}</button></div>
-          <div class="wf-dialog-body"></div>
-        </dialog>
-      </div>
-    </section>
+    {render_comparison_gallery(result_images, f"Haarfiller resultaten bij {audience}", icon,
+                                 expectation_copy=expectation_copy, action=jump('/voor-en-na/', 'Bekijk alle resultaten'))}
     <section class="wf-section wf-wrap wf-benefits" id="{benefits_id}">
       <div class="wf-section-head"><h2>Wat zijn de voordelen?</h2><p class="wf-lead">Een behandeling die wordt afgestemd op jouw situatie.</p></div>
       <ul class="wf-benefit-list" role="list">{benefit_rows}</ul>
@@ -399,10 +406,10 @@ def render_treatment(body, heading, intro, book, book_label, icon, *, men=False)
       </div>
     </section>
     <section class="wf-section wf-wrap wf-expert" id="{expert_id}">
-      <figure class="wf-photo wf-photo--expert"><img src="{MEDIA}karen.webp" alt="Karen Sarasin, esthetisch verpleegkundige en oprichter van Sarasin Clinic" width="400" height="400" loading="lazy" decoding="async"></figure>
+      <figure class="wf-photo wf-photo--expert"><img src="{MEDIA}karen.webp" alt="Karen Sarasin, verpleegkundige en oprichter van Sarasin Clinic" width="400" height="400" loading="lazy" decoding="async"></figure>
       <div class="wf-copy">
         <h2>Karen Sarasin</h2>
-        <p class="wf-lead">Esthetisch verpleegkundige (BScN) en oprichter van Sarasin Clinic</p>
+        <p class="wf-lead">Verpleegkundige (BScN) en oprichter van Sarasin Clinic</p>
         {keep(expert[1:])}
         <div class="wf-actions">{booking()}{jump('https://sarasinclinic.com/the-team/karen-sarasin/', 'Bekijk diploma’s en profiel', 'arrow-up-right')}</div>
       </div>
