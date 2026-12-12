@@ -18,6 +18,8 @@ from blog_content import POSTS, TREATMENT
 from women_page import render_treatment
 from editorial_pages import apply_editorial_pages
 from client_release import apply_client_release
+from desktop_revision import apply_desktop_revision
+from client_review_round import apply_client_review_round
 from scope_design import PRIORITY_PATHS, apply_site_design, footer_navigation, refresh_footer
 from hair_feedback import apply_hair_feedback
 from client_feedback import apply_client_feedback, finish_client_feedback
@@ -1203,6 +1205,8 @@ def main():
         finish_client_feedback(target, ROOT)
         apply_editorial_pages(target)
         apply_client_release(target)
+        apply_desktop_revision(target)
+        apply_client_review_round(target)
     (ROOT / "content-inventory.json").write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
     write_search_files(results)
     print(f"Built {len(results)} routes; downloaded {len(list(ASSETS.iterdir()))} source images")

@@ -1,0 +1,212 @@
+:root {
+  --radius-surface: 26px;
+  --radius-media: 19px;
+  --review-ink: #18352d;
+  --review-wash: #e8f0e9;
+  --review-edge: #cbd9cf;
+  --video-bg: #101211;
+}
+
+.site-mobile-book { display: none; }
+.site-mobile-book > a { width: 100%; min-height: 46px; }
+
+@media (min-width: 1161px) {
+  .site-header { position: sticky; top: 0; z-index: 60; border-bottom: 1px solid #e2e8df; }
+  main :is(.scope-jumps, .wf-sticky) { top: 80px; }
+  main :is(section, article, h2, h3)[id] { scroll-margin-top: 136px; }
+}
+@media (max-width: 1160px) {
+  body:has(.site-mobile-book) { padding-bottom: calc(61px + env(safe-area-inset-bottom)); }
+  .site-mobile-book {
+    display: block;
+    position: fixed;
+    z-index: 44;
+    inset: auto 0 0;
+    padding: 7px max(16px, env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom));
+    background: var(--paper);
+    border-top: 1px solid var(--review-edge);
+  }
+}
+
+.audience-fact-pair {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.audience-fact-pair a {
+  display: grid;
+  gap: 2px;
+  padding: 9px 12px;
+  border: 1px solid var(--review-edge);
+  border-radius: 16px;
+  background: var(--review-wash);
+  text-decoration: none;
+  line-height: 1.25;
+}
+.audience-fact-pair a:hover strong { text-decoration: underline; }
+.audience-fact-pair span { color: var(--muted); font-size: .85rem; }
+.route-home .quick-facts .hair-quick-fact {
+  padding: 14px;
+  border-radius: var(--radius-media);
+  background: var(--review-wash);
+}
+.route-mannen .wf-facts dl, .route-vrouwen .wf-facts dl { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.route-mannen .wf-care, .route-vrouwen .wf-care {
+  padding: clamp(16px, 3vw, 32px);
+  color: #f8fbf8;
+  background: var(--review-ink);
+  border-radius: var(--radius-surface);
+}
+.women-feature .wf-care .wf-section-head p { color: #edf5ed; }
+.women-feature .wf-care .wf-disclosure { background: #f1f6f0; color: var(--review-ink); }
+.women-feature .wf-care > a { color: #f8fbf8; }
+.women-feature .wf-care :focus-visible { outline-color: #f6f7e4; }
+.women-feature .wf-care details :focus-visible { outline-color: var(--review-ink); }
+
+.women-feature .wf-longevity-media { display: grid; grid-template-columns: 1fr; justify-items: center; }
+.women-feature .wf-longevity-media img { width: min(100%, 295px); }
+.women-feature .wf-expert img { aspect-ratio: 1.35; width: 100%; object-fit: contain; }
+.audience-reading { padding-block: 22px; }
+.audience-reading h2 { font-size: clamp(21px, 2.4vw, 30px); margin: 0 0 7px; }
+.audience-reading p { max-width: 75ch; }
+.review-round-transformation { width: min(100%, 480px); }
+.review-round-transformation .transformation-images { height: clamp(190px, 27vw, 281px); }
+.wf-closing .wf-photo img { max-height: 320px; object-position: center 60%; }
+
+main :is(.video-preview-media, .clinic-video-gallery .clinic-clip-play, .video-dialog-player, .follicle-video-player, .review-round-video video, .wf-dialog-body iframe, .wf-video-thumb, .process-feature video) {
+  background: var(--video-bg);
+  border-radius: var(--radius-media);
+  overflow: hidden;
+}
+main :is(.video-preview-media img, .clinic-clip-play img) { object-fit: contain; }
+main video { border-radius: var(--radius-media); }
+.review-round-video { margin: 0; }
+.review-round-video video { width: 100%; max-height: 280px; display: block; }
+.review-round-video figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.result-video-section .wf-photo img { background: var(--video-bg); }
+
+.review-hero, .shared-compact {
+  width: min(1180px, calc(100% - 2 * var(--site-gutter)));
+  margin: 18px auto;
+  padding: clamp(16px, 3vw, 34px);
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: clamp(12px, 3.4vw, 42px);
+  align-items: center;
+  border-radius: var(--radius-surface);
+  border: 1px solid var(--review-edge);
+  background: var(--review-wash);
+  color: var(--review-ink);
+}
+.review-hero { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); }
+.shared-compact h1, .review-hero h1, .shared-compact h2, .review-hero h2 {
+  margin: 0 0 8px;
+  font: 620 clamp(23px, 3vw, 38px)/1.12 Manrope, sans-serif;
+  letter-spacing: -.035em;
+  color: var(--review-ink);
+}
+.review-hero h1, .shared-compact h1 { font-size: clamp(30px, 4vw, 54px); }
+.review-hero h2 { font-size: clamp(22px, 2.4vw, 31px); }
+.review-hero a, .shared-compact a { text-underline-offset: 3px; }
+.review-hero p, .shared-compact p { margin: 6px 0 10px; line-height: 1.52; }
+.review-hero .button-primary, .about-opening .button-primary { margin-top: 10px; }
+.review-hero .review-score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; }
+.review-score strong { font-size: clamp(30px,4vw,54px); line-height: 1; }
+.review-score span { color: #735329; font-size: 21px; letter-spacing: .12em; }
+.review-results > div:nth-child(2) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.review-results img, .pricing-results img, .about-opening img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-media);
+}
+.about-opening img { max-height: 275px; }
+.pricing-results img { max-height: 245px; }
+.pricing-kicker { color: #305948; font-weight: 750; }
+.review-hero .review-cards { background: transparent; }
+
+.review-cards.staff-reviews {
+  min-width: 0;
+  margin: 6px 0 8px;
+  padding: 0;
+  background: transparent;
+}
+.review-cards .staff-review-controls { justify-content: flex-end; }
+.review-cards .staff-review-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(83%, 350px);
+  gap: 10px;
+  margin: 8px 0 6px;
+  width: 100%;
+  max-width: 100%;
+  padding: 3px 3px 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  list-style: none;
+}
+.review-cards .staff-review-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 15px;
+  border-radius: var(--radius-media);
+  background: white;
+  border: 1px solid var(--review-edge);
+  scroll-snap-align: start;
+}
+.review-cards .staff-review-card blockquote { border: 0; padding: 0; margin: 0; color: var(--review-ink); font-size: 1rem; line-height: 1.5; }
+.review-cards .staff-review-author { margin: 0; color: var(--review-ink); font-weight: 740; }
+.inline-experiences { margin-block: 22px; }
+.route-sarasin-clinic main > .inline-experiences { width: min(1180px,calc(100% - 2 * var(--site-gutter))); margin-inline: auto; }
+.inline-experiences > h2 { margin-block: 8px; }
+
+.team-practice-details { margin-block: 7px; }
+.team-practice-details > summary { min-height: 35px; cursor: pointer; color: var(--review-ink); font-weight: 700; }
+#haarfiller-artsen .doctor-profile { align-items: start; }
+#haarfiller-artsen .coordinator-profile { display: block; }
+#haarfiller-artsen > p { margin-bottom: 14px; }
+.scope-priority .single-location-layout { grid-template-columns: minmax(0,1fr); }
+.route-sarasin-clinic-beveren .beveren-gallery { margin-top: 20px; }
+
+.clinic-library .library-groups ul { list-style: none; padding: 0; }
+.clinic-library .library-groups li { margin: 6px 0; }
+.clinic-library .library-groups li a {
+  display: block;
+  padding: 9px 12px;
+  border: 1px solid var(--review-edge);
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}
+.clinic-library .library-groups li a:hover { text-decoration: underline; }
+.route-faq .topic-grid a:first-child img,
+.route-faq .topic-grid a:last-child img { object-fit: contain; }
+
+@media (max-width: 760px) {
+  .review-hero, .shared-compact { grid-template-columns: minmax(0,1fr); }
+  .route-mannen .wf-facts dl, .route-vrouwen .wf-facts dl { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .women-feature .wf-facts dl > div { padding-inline: 4px; }
+}
+
+.result-aftercare-note {
+  display: grid;
+  grid-template-columns: 90px minmax(0,1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  border-radius: var(--radius-media);
+  background: var(--review-wash);
+  margin-top: 16px;
+}
+.result-aftercare-note img { width: 100%; height: 112px; object-fit: cover; border-radius: 12px; }
+
+.patient-voices-intro figure { margin: 0; }
+.patient-voices-intro img { display: block; width: 100%; max-height: 240px; object-fit: contain; border-radius: var(--radius-media); }
+.patient-voices-intro figcaption { margin-top: 6px; font-size: .875rem; }
+.patient-voices-links ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }

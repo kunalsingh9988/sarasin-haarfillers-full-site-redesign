@@ -201,3 +201,15 @@ document.querySelectorAll('.staff-reviews').forEach((section) => {
   window.addEventListener('resize', updateControls);
   updateControls();
 });
+
+const revealCompactReference = () => {
+  const id = location.hash.slice(1);
+  if (!id) return;
+  const reference = document.getElementById(id)?.closest('.compact-reference');
+  if (reference && !reference.open) {
+    reference.open = true;
+    document.getElementById(id).scrollIntoView();
+  }
+};
+window.addEventListener('hashchange', revealCompactReference);
+revealCompactReference();

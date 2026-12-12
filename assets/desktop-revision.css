@@ -1,0 +1,205 @@
+:root {
+  --radius-surface: 24px;
+  --radius-media: 18px;
+}
+
+.button-primary, .header-cta { border-radius: var(--radius-pill); }
+
+.men-transformation { width: min(100%, 480px); }
+.men-transformation .transformation-images { height: clamp(200px, 31vw, 306px); }
+.men-transformation figcaption { margin-top: 4px; }
+
+.audience-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+}
+.audience-price h2 { font-size: clamp(24px, 3vw, 36px); }
+.audience-price p { margin-top: 7px; }
+.audience-link { border-bottom: 1px solid var(--wf-line); }
+
+.price-page-heading { margin-bottom: 20px; }
+.price-page-heading h1 {
+  margin: 0;
+  font: 550 clamp(31px, 4vw, 51px)/1.12 Manrope, sans-serif;
+  letter-spacing: -.045em;
+  color: var(--forest);
+}
+.price-page-heading p { margin: 8px 0 0; color: var(--muted); }
+.route-prijzen .price-module > .button-primary { margin-top: 18px; }
+
+.support-page.hair-guide-page .hero.journey-hero {
+  align-items: center;
+  padding: clamp(18px, 3vw, 36px);
+  gap: clamp(20px, 3vw, 36px);
+}
+.journey-overview {
+  min-width: 0;
+  background: var(--white);
+  border: 1px solid var(--support-line);
+  border-radius: var(--radius-surface);
+  padding: clamp(14px, 2.4vw, 28px);
+}
+.journey-overview h2 { margin: 0 0 12px; font-size: clamp(21px, 2.6vw, 30px); }
+.journey-overview ol { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
+.journey-overview li { min-width: 0; padding: 10px; border-radius: 12px; background: var(--support-light); }
+.journey-overview li:last-child { grid-column: 1/-1; }
+.journey-overview li > span { display: block; font-size: 12px; font-weight: 700; color: #45695a; }
+.journey-overview h3 { margin: 2px 0 3px; font: 700 16px/1.24 Manrope, sans-serif; }
+.journey-overview p { margin: 0; font-size: 14px; line-height: 1.42; color: #43574f; }
+.journey-overview > a { margin-top: 12px; }
+.cycle-phases { display: grid; gap: 5px; padding-inline-start: 20px; margin: 10px 0; }
+.cycle-phases li { font-size: 15px; line-height: 1.42; }
+.cycle-phases strong { display: inline; }
+
+.client-aftercare .clinic-clip-play > img { height: clamp(220px, 31vw, 370px); }
+.client-aftercare .clinic-clip-play .clinic-play-icon { transform: translateY(-14px); }
+.watch-client-video {
+  position: absolute;
+  inset: auto auto 16px;
+  background: var(--forest);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  padding: 9px 16px;
+  font-weight: 700;
+}
+.hair-guide-page .client-aftercare .clinic-clip { max-width: none; }
+.hair-guide-page .client-care-grid dd, .hair-guide-page .hair-shop p { font-size: clamp(16px, 1.4vw, 19px); }
+.guide-topic-section { background: var(--hair-light); }
+.guide-topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px),1fr)); gap: 10px; margin-top: 16px; }
+.guide-topic { padding: 14px; background: var(--white); border: 1px solid var(--support-line); border-radius: var(--radius-media); text-decoration: none; }
+.guide-topic:hover h3, .guide-topic:focus-visible h3 { text-decoration: underline; }
+.guide-topic h3 { margin: 0 0 4px; font-size: 17px; }
+.guide-topic p { margin: 0; font-size: 15px; color: var(--muted); }
+
+.blog-compact-grid { margin-block: 18px 24px; }
+.blog-compact-grid .blog-card { scroll-margin-top: 90px; }
+.blog-index .blog-index-intro { padding: clamp(18px, 3vw, 32px); }
+.blog-index .blog-index-intro h1,.blog-entry .blog-entry-intro h1 { font-size: clamp(30px, 4vw, 52px); }
+.blog-entry .support-blog-hero { background: transparent; border: 0; padding: 0; margin: 0; }
+.blog-entry .blog-cover img { height: auto; max-height: 350px; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+.blog-entry .support-blog-hero { display: block; }
+.blog-entry .blog-read-time { margin-block: 8px 14px; font-size: 14px; }
+.blog-article-summary, .blog-article-contents { padding: 16px 20px; margin-block: 12px; border-radius: var(--radius-media); background: var(--support-light); color: var(--forest); }
+.blog-article-summary p { margin: 5px 0 0; }
+.blog-article-contents div { display: flex; flex-wrap: wrap; gap: 7px 18px; margin-top: 7px; }
+.blog-article-contents a { text-underline-offset: 3px; }
+.blog-entry .blog-entry-body { width: min(100%, 780px); margin-inline: auto; }
+.blog-entry .blog-entry-body .support-panel { border: 0; border-top: 1px solid var(--support-line); border-radius: 0; background: transparent; }
+
+.result-library-preview { margin-top: 12px; }
+
+@media (min-width: 900px) {
+  body:not(.route-home) main :is(.editorial-hero, .wf-hero) { margin-top: 10px; }
+  body:not(.route-home) main .editorial-hero:not(.journey-hero) {
+    padding: clamp(18px, 2.5vw, 38px);
+    gap: clamp(22px, 4vw, 48px);
+    min-height: 0;
+  }
+  body:not(.route-home) main .editorial-hero h1,
+  body:not(.route-home) main .wf-hero h1 { font-size: clamp(33px, 3.6vw, 58px); line-height: 1.08; }
+  body:not(.route-home) main .editorial-hero-media img { height: min(24vw, 275px); padding: 0; aspect-ratio: auto; }
+  body:not(.route-home) main .editorial-hero .hero-intro { margin-bottom: 12px; }
+  body:not(.route-home) main :is(.feature-module, .patient-section, .home-videos, .next-steps, .hair-guide-section, .hair-shop) {
+    padding-block: clamp(20px, 3vw, 44px);
+  }
+  body:not(.route-home) main :is(.module-heading, .home-videos-heading, .wf-section-head) { margin-bottom: 18px; }
+  body:not(.route-home) main :is(.module-heading, .patient-section, .home-videos-heading, .next-steps) > h2 {
+    font-size: clamp(26px, 3vw, 42px);
+    max-width: 28ch;
+  }
+  body:not(.route-home) main .reading-flow .support-panel { padding-block: clamp(14px, 2.1vw, 30px); }
+  body:not(.route-home) main .closing > div { padding-block: 35px; }
+  body:not(.route-home) main .closing > img { height: 100%; max-height: 340px; object-fit: cover; }
+  body:not(.route-home) main.women-feature { --wf-pad: clamp(26px, 4vw, 54px); --wf-gap: clamp(20px, 4vw, 56px); }
+  .women-feature .wf-hero { padding-block: 10px 20px; }
+  .women-feature .wf-breadcrumb { margin-bottom: 12px; }
+  .women-feature .wf-hero .wf-lead { margin-top: 10px; font-size: clamp(16px, 1.45vw, 20px); }
+  .women-feature .wf-actions { margin-top: 14px; }
+  .women-feature .wf-hero .wf-photo img { max-height: 285px; }
+  .women-feature :is(.wf-section, .wf-closing) h2 { font-size: clamp(28px, 3vw, 44px); }
+  .women-feature .wf-closing-copy { padding-block: 30px; }
+  .women-feature .wf-closing .wf-photo img { min-height: 260px; max-height: 340px; }
+  .women-feature .wf-result-controls .wf-thumb { min-width: 0; }
+  .scope-priority.route-faq .topic-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .scope-priority.route-faq .topic-grid a img { height: 102px; aspect-ratio: auto; }
+  .scope-priority.route-faq .topic-grid a > div { padding: 12px; }
+  .scope-priority.route-faq .topic-grid h3, .route-faq .patient-answer h3 { font-size: 18px; }
+  .route-faq .patient-answers { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+  .route-faq .patient-answer { padding: 12px; border: 1px solid var(--support-line); border-radius: 14px; }
+  .route-faq .patient-answer p { font-size: 15px; margin-bottom: 6px; }
+  .route-faq :is(.topics-module, .patient-section) .support-section-intro > .support-photo,
+  .route-faq .patient-section.support-section-intro > .support-photo { width: min(25%, 156px); }
+  .scope-priority.route-sarasin-clinic .places-grid a img { height: clamp(150px, 18vw, 234px); aspect-ratio: auto; }
+  .route-sarasin-clinic .places-grid h3 { margin-top: 10px; }
+  .route-voor-en-na .result-photo-grid { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 9px; }
+  .route-voor-en-na .result-photo-grid img { aspect-ratio: 1.13; }
+  .route-voor-en-na .wf-comparer { padding: 12px; }
+  .route-voor-en-na .wf-compare-frame { width: min(100%, var(--wf-compare-width), calc(320px * var(--wf-compare-ratio))); }
+  .route-voor-en-na .result-video-section .wf-photo img { max-height: 240px; }
+  .support-page.hair-guide-page .hero.journey-hero { grid-template-columns: minmax(0,.39fr) minmax(0,.61fr); }
+  .hair-guide-page .hair-animation-grid { width: 100%; }
+  .hair-guide-page .client-care-grid { grid-template-columns: minmax(0,1fr) minmax(260px,.74fr); }
+  .hair-guide-page .hair-shop img { width: min(100%,325px); }
+  .blog-index .blog-compact-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+  .blog-compact-grid .blog-card > img { aspect-ratio: 1.95; height: auto; max-height: 174px; }
+  .blog-compact-grid .blog-card-copy { padding: 14px; }
+  .blog-compact-grid .blog-card h2 { font-size: clamp(19px, 2.1vw, 26px); }
+  .blog-compact-grid .blog-card p { font-size: 15px; margin-bottom: 8px; }
+  .blog-index.blog-section, .blog-entry.blog-section { padding-block: 20px 40px; }
+  .blog-entry .blog-breadcrumb { margin-bottom: 10px; }
+}
+
+@media (max-width: 899px) {
+  .support-page.hair-guide-page .hero.journey-hero { grid-template-columns: minmax(0,1fr); }
+}
+
+.compact-reference { width: min(1180px,calc(100% - 2 * var(--site-gutter))); margin: 18px auto; }
+.compact-reference summary {
+  padding: 14px 18px;
+  background: var(--support-light);
+  border: 1px solid var(--support-line);
+  border-radius: var(--radius-media);
+  color: var(--forest);
+  font-weight: 700;
+  cursor: pointer;
+}
+.scope-priority.route-prijzen .price-module .price-grid .price-card {
+  grid-template-columns: 64px minmax(0,1fr);
+  min-height: 128px;
+  padding: 14px;
+  gap: 12px;
+  align-items: center;
+}
+.scope-priority.route-prijzen .price-grid .price-card img { width: 100%; height: 92px; margin: 0; }
+.route-prijzen .price-card h2 {
+  font: 650 clamp(17px,1.8vw,24px)/1.15 Manrope,sans-serif;
+  margin: 0 0 4px;
+}
+.route-prijzen .price-card strong { font-size: clamp(28px,3vw,38px); }
+.route-prijzen .price-card span { line-height: 1.35; }
+.route-prijzen .client-price-followup { padding-block: 16px; }
+
+@media (min-width: 900px) {
+  .support-page:is(.route-faq,.route-sarasin-clinic) main .editorial-hero:not(.journey-hero) {
+    margin-top: 10px;
+    padding: 19px 28px;
+  }
+  .support-page:is(.route-faq,.route-sarasin-clinic) main .editorial-hero-media img { height: 168px; }
+  .support-page:is(.route-faq,.route-sarasin-clinic) main .scope-jumps { margin-top: 10px; }
+  .support-page:is(.route-faq,.route-sarasin-clinic) main :is(.topics-module,.places-module) { padding-block: 20px; }
+  .scope-priority.route-sarasin-clinic .places-grid a img { height: 150px; }
+  .scope-priority.route-faq .topics-module .module-heading .support-photo { display: none; }
+  .route-voor-en-na .results-feature .wf-hero .wf-photo img { max-height: 190px; }
+  .route-voor-en-na .results-feature .wf-results { padding-block: 27px; }
+  .route-voor-en-na .results-feature .wf-compare-frame { width: min(100%, var(--wf-compare-width), calc(280px * var(--wf-compare-ratio))); }
+  .route-voor-en-na .results-feature .wf-slider-label { padding-block: 0; }
+  .route-blog .blog-index .blog-index-intro { padding: 16px 22px; }
+  .route-blog .blog-index .blog-index-intro p { margin-block: 6px; font-size: 16px; }
+  .route-blog .blog-index .blog-topics { margin-block: 8px 0; }
+  .route-blog .blog-index .blog-topics a { padding-block: 5px; }
+  .support-page.route-prijzen .price-module { padding-block: 26px; }
+  body:not(.route-home) main .closing { min-height: 0; }
+}
