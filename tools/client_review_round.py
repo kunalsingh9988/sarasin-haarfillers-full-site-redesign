@@ -108,8 +108,9 @@ def home(soup):
         facts[0].insert_after(facts[2].extract())
 
 
-def slide_hero(soup, images, label):
-    hero = soup.select_one(".wf-hero .wf-photo")
+def slide_hero(soup, images, label, hero=None):
+    if hero is None:
+        hero = soup.select_one(".wf-hero .wf-photo")
     if not hero:
         return
     slides = "".join(f'<img src="{escape(url)}" alt="{escape(alt)}" width="{width}" height="{height}" '

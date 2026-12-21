@@ -1,0 +1,104 @@
+.hair-topic-panel {
+  margin-block: 24px;
+  padding: clamp(16px, 3vw, 28px);
+  background: #e6eee7;
+  border-radius: 22px;
+}
+.hair-topic-panel > h2 { margin: 0 0 7px; font-size: clamp(24px,3vw,36px); }
+.hair-topic-panel > p { margin: 0 0 15px; }
+.hair-topic-list { display: grid; gap: 7px; }
+.hair-topic-row {
+  background: #f9faf5;
+  border: 1px solid #cbd9cf;
+  border-radius: 12px;
+  scroll-margin-top: 130px;
+}
+.hair-topic-row > summary {
+  display: grid;
+  grid-template-columns: 22px minmax(0,1fr) 22px;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  padding: 9px 12px;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+.hair-topic-row > summary::-webkit-details-marker { display: none; }
+.hair-topic-row[open] > summary .ui-icon:last-child { transform: rotate(45deg); }
+.hair-topic-row > div { padding: 0 12px 12px; }
+.hair-topic-row > div > p { margin: 0 0 5px; }
+.hair-topic-row .client-archive { margin-block: 8px 0; }
+
+.team-doctor-panel { background: #eef3ec; border: 1px solid #d4dfd4; border-radius: 22px; padding: 22px; }
+.team-experiences {
+  background: #e5eee7;
+  border: 1px solid #c8d7cc;
+  border-radius: 20px;
+  padding: clamp(15px,3vw,28px);
+  margin-block: 18px;
+}
+.team-experiences .staff-reviews-head h2 { margin: 0 0 5px; }
+.team-experiences .staff-review-card { background: #fff; }
+.team-experiences blockquote { line-height: 1.55; }
+
+.editorial-article-layout {
+  display: grid;
+  grid-template-columns: minmax(200px, .75fr) minmax(0, 2fr);
+  gap: clamp(18px, 4vw, 55px);
+  align-items: start;
+}
+.editorial-article-sidebar { position: sticky; top: 98px; display: grid; gap: 12px; }
+.editorial-article-sidebar :is(.blog-article-summary,.blog-article-contents) { margin: 0; }
+.editorial-article-sidebar .blog-article-contents > div { display: grid; gap: 7px; }
+.editorial-consult-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: center;
+  justify-content: space-between;
+  background: #183c34;
+  color: #fff;
+  padding: clamp(17px,4vw,34px);
+  margin-top: 22px;
+  border-radius: 20px;
+}
+.editorial-consult-banner h2 { margin: 0 0 6px; }
+.editorial-consult-banner p { margin: 0; }
+.editorial-consult-banner .button-primary { background: #eff5ec; color: #183c34; }
+
+.local-opening,.local-text,.local-map-panel,.local-faq {
+  width: min(1080px,calc(100% - 2 * var(--site-gutter)));
+  margin: 18px auto;
+}
+.local-opening,.local-map-panel {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  align-items: center;
+  gap: 18px;
+  background: #e6eee7;
+  border: 1px solid #cbd9cf;
+  border-radius: 23px;
+  padding: clamp(15px,3vw,28px);
+}
+.local-opening h1 { font-size: clamp(30px,5vw,55px); line-height: 1.08; }
+.local-opening img { width: 100%; max-height: 320px; object-fit: contain; border-radius: 16px; }
+.local-text { max-width: 800px; }
+.local-text h2 { margin: 20px 0 5px; font-size: clamp(23px,3vw,32px); }
+.local-text p,.local-map-panel p { line-height: 1.55; }
+.local-map-panel iframe { width: 100%; min-height: 240px; border: 0; border-radius: 16px; }
+.local-map-panel address { font-style: normal; font-weight: 700; }
+.local-actions { display: flex; flex-wrap: wrap; gap: 10px 15px; align-items: center; }
+.local-faq { max-width: 800px; }
+.local-faq-item { border: 1px solid #cbd9cf; border-radius: 12px; background: #f5f8f2; color: #18352d; padding: 0 12px; }
+.local-faq-item summary { cursor: pointer; padding: 10px 0; font-weight: 700; }
+.local-faq-item p { margin: 0 0 12px; }
+.medical-byline { font-size: .875rem; line-height: 1.4; margin-block: 6px 9px; }
+.medical-byline a { text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 720px) {
+  .local-opening,.local-map-panel,.editorial-article-layout { grid-template-columns: minmax(0,1fr); }
+  .editorial-article-sidebar { position: static; }
+  .team-doctor-panel { padding: 12px; }
+  .hair-topic-panel { margin-block: 14px; }
+}

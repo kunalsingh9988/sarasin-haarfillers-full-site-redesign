@@ -1,0 +1,130 @@
+/* December 21 final client round: inverted footer logo, Google reviews,
+   local visit panels, consult/treatment note and alignment polish. */
+
+/* Inverted logo in the footer instead of the white box. */
+.site-footer .clinic-wordmark {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  filter: brightness(0) invert(1);
+}
+
+/* Google review sections on the men's and women's pages. */
+.g-reviews {
+  margin-block: 26px;
+}
+.g-reviews-head h2 { margin: 0 0 6px; font-size: clamp(24px, 3vw, 36px); }
+.g-reviews-head p { margin: 0 0 16px; color: var(--muted); }
+.g-review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.g-review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #d4dfd4;
+  border-radius: 16px;
+}
+.g-review-stars {
+  color: #e8a33d;
+  font-size: 17px;
+  letter-spacing: 2.5px;
+  line-height: 1;
+}
+.g-review-card blockquote {
+  margin: 0;
+  font-size: .95rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.g-review-card .g-review-author {
+  margin: auto 0 0;
+  font-weight: 700;
+  font-size: .9rem;
+  color: var(--forest);
+}
+.g-review-source {
+  font-size: .78rem;
+  color: var(--muted);
+}
+@media (max-width: 720px) {
+  .g-review-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Consult and/or treatment clarification near the booking buttons. */
+.consult-treatment-note {
+  max-width: 52ch;
+  margin-block: 12px 0;
+  font-size: .875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.wf-closing .consult-treatment-note { margin-block: 12px 0; }
+
+/* Local visit panel with Google Maps and opening days. */
+.local-visit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+  width: min(1080px, calc(100% - 2 * var(--site-gutter)));
+  margin: 18px auto;
+  padding: clamp(15px, 3vw, 28px);
+  background: #e6eee7;
+  border: 1px solid #cbd9cf;
+  border-radius: 23px;
+}
+.local-visit-info h2 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 30px); }
+.local-visit-info address { font-style: normal; font-weight: 700; margin-bottom: 14px; }
+.local-visit-info h3 { margin: 0 0 6px; font-size: 1rem; }
+.local-visit .button-primary { margin-top: 14px; }
+.local-visit iframe {
+  width: 100%;
+  min-height: 300px;
+  height: 100%;
+  border: 0;
+  border-radius: 16px;
+}
+.local-hours {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.local-hours li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  font-size: .95rem;
+}
+.local-hours li strong { min-width: 0; }
+.local-hours li span { color: var(--muted); }
+.local-hours-note { font-size: .875rem; color: var(--muted); margin: 0; }
+.local-map-panel .local-hours-block { margin-block: 12px; }
+@media (max-width: 720px) {
+  .local-visit { grid-template-columns: minmax(0, 1fr); }
+  .local-visit iframe { height: 260px; }
+}
+
+/* The longer call-to-action label needs breathing room in the header. */
+.header-cta {
+  max-width: 210px;
+  text-align: center;
+  line-height: 1.25;
+}
+
+/* Alignment polish: consistent horizontal rhythm for text and content blocks. */
+.g-reviews .inline-link { margin-top: 2px; }
+.wf-section-head > p,
+.g-reviews-head > p { max-width: 62ch; }
+.audience-zones img { object-fit: contain; }

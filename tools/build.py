@@ -20,6 +20,9 @@ from editorial_pages import apply_editorial_pages
 from client_release import apply_client_release
 from desktop_revision import apply_desktop_revision
 from client_review_round import apply_client_review_round
+from client_compact import apply_client_compact
+from client_local import apply_client_local, build_local_pages
+from client_final import apply_client_final
 from scope_design import PRIORITY_PATHS, apply_site_design, footer_navigation, refresh_footer
 from hair_feedback import apply_hair_feedback
 from client_feedback import apply_client_feedback, finish_client_feedback
@@ -1207,8 +1210,12 @@ def main():
         apply_client_release(target)
         apply_desktop_revision(target)
         apply_client_review_round(target)
+        apply_client_compact(target)
+        apply_client_local(target)
+        apply_client_final(target)
     (ROOT / "content-inventory.json").write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
     write_search_files(results)
+    build_local_pages()
     print(f"Built {len(results)} routes; downloaded {len(list(ASSETS.iterdir()))} source images")
 
 
