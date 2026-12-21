@@ -116,11 +116,15 @@
   .local-visit iframe { height: 260px; }
 }
 
-/* The longer call-to-action label needs breathing room in the header. */
-.header-cta {
-  max-width: 210px;
+/* Keep the longer call-to-action label on a single line in the header.
+   Specificity must beat the body-scoped reset in patient.css. */
+body .site-header .header-cta {
+  white-space: nowrap;
   text-align: center;
-  line-height: 1.25;
+}
+@media (min-width: 1161px) and (max-width: 1320px) {
+  .desktop-nav { gap: 14px; }
+  .header-cta { padding: 12px 16px; font-size: 13px; }
 }
 
 /* Alignment polish: consistent horizontal rhythm for text and content blocks. */
