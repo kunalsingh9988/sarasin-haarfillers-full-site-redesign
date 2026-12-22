@@ -2,10 +2,8 @@
 .mobile-footer-links { display: none; }
 
 .route-haarfiller-behandeling .journey-hero .home-transformation {
-  width: min(100%, 380px);
   margin: 16px 0 0;
 }
-.journey-hero .transformation-images { height: clamp(135px, 20vw, 240px); }
 .hair-causes .cause-card-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -70,8 +70,6 @@
 .audience-reading { padding-block: 22px; }
 .audience-reading h2 { font-size: clamp(21px, 2.4vw, 30px); margin: 0 0 7px; }
 .audience-reading p { max-width: 75ch; }
-.review-round-transformation { width: min(100%, 480px); }
-.review-round-transformation .transformation-images { height: clamp(190px, 27vw, 281px); }
 .wf-closing .wf-photo img { max-height: 320px; object-position: center 60%; }
 
 main :is(.video-preview-media, .clinic-video-gallery .clinic-clip-play, .video-dialog-player, .follicle-video-player, .review-round-video video, .wf-dialog-body iframe, .wf-video-thumb, .process-feature video) {

@@ -35,38 +35,6 @@
 }
 .route-home .mini .hero-intro { margin: 0 0 24px; max-width: 48ch; font-size: 18px; }
 .route-home .mini .hero-actions { gap: 16px 24px; }
-.route-home .mini :is(.home-transformation, .consult-results) { max-width: 440px; }
-.route-home .mini .transformation-images { height: clamp(220px, 26vw, 335px); }
-.route-home .mini .transformation-photo {
-  position: relative;
-  background: transparent;
-  border: 0;
-  border-radius: 16px;
-}
-.route-home .mini .transformation-photo .transformation-labels {
-  position: absolute;
-  z-index: 1;
-  inset: 16px 0 auto;
-  justify-items: center;
-  border: 0;
-  background: transparent;
-  pointer-events: none;
-}
-.route-home .mini .transformation-labels span {
-  padding: 8px 12px;
-  border: 0;
-  border-radius: 999px;
-  background: #fff;
-}
-.route-home .mini .transformation-photo img { object-position: center top; }
-.route-home .mini .transformation-controls {
-  grid-template-columns: max-content;
-  justify-content: center;
-  margin-top: 12px;
-}
-.route-home .mini .transformation-prev,
-.route-home .mini .transformation-actions,
-.route-home .mini .home-transformation figcaption { display: none; }
 .route-home .mini .home-prices { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; align-items: center; }
 .route-home .mini .home-preview-heading { display: block; margin: 0; }
 .route-home .mini .home-preview-heading p { margin: 12px 0; font-size: 16px; }
@@ -171,7 +139,6 @@
   .mini .mini-locations > div, .mini .doctor-profiles { grid-template-columns: minmax(0,1fr); gap: 20px; }
   .route-home .mini .home-hero h1 { font-size: clamp(34px, 8vw, 46px); margin-bottom: 12px; }
   .route-home .mini .hero-intro { font-size: 16px; margin-bottom: 16px; }
-  .route-home .mini .transformation-images { height: 220px; }
   .route-home .mini .home-price-grid { gap: 6px; }
   .route-home .mini .home-price-card img { width: 55px; height: 68px; }
   .route-home .mini .home-price-details > * { font-size: 14px; }

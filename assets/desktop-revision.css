@@ -5,9 +5,6 @@
 
 .button-primary, .header-cta { border-radius: var(--radius-pill); }
 
-.men-transformation { width: min(100%, 480px); }
-.men-transformation .transformation-images { height: clamp(200px, 31vw, 306px); }
-.men-transformation figcaption { margin-top: 4px; }
 
 .audience-price {
   display: flex;
