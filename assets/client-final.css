@@ -123,7 +123,8 @@ body .site-header .header-cta {
   text-align: center;
 }
 @media (min-width: 1161px) and (max-width: 1320px) {
-  .desktop-nav { gap: 14px; }
+  .desktop-nav { gap: 12px; }
+  .desktop-nav a { font-size: 13px; }
   .header-cta { padding: 12px 16px; font-size: 13px; }
 }
 
@@ -132,3 +133,24 @@ body .site-header .header-cta {
 .wf-section-head > p,
 .g-reviews-head > p { max-width: 62ch; }
 .audience-zones img { object-fit: contain; }
+
+/* Side padding: 72px across the site on desktop. Sections whose layout is
+   split into two halves keep the compact 40px inset, and so does mobile. */
+@media (max-width: 800px) {
+  :root { --site-gutter: 40px; }
+}
+
+.route-home .home-hero,
+.consult-split,
+.wf-hero,
+.closing,
+.wf-closing,
+.wf-results,
+.journey-hero,
+.review-hero,
+.shared-compact,
+.local-visit,
+.local-opening,
+.local-map-panel {
+  --site-gutter: 40px;
+}
