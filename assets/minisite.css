@@ -71,6 +71,22 @@
 .route-home .mini .home-preview-heading { display: block; margin: 0; }
 .route-home .mini .home-preview-heading p { margin: 12px 0; font-size: 16px; }
 .route-home .mini .home-preview-heading a { margin: 0; }
+.route-home .mini :is(.hero-actions .button-text, .home-prices .home-preview-heading .inline-link) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--forest);
+  text-decoration: none;
+}
+.route-home .mini :is(.hero-actions .button-text, .home-prices .home-preview-heading .inline-link):hover {
+  background: #eef3ed;
+}
 .route-home .mini .home-price-grid { margin: 0; display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
 .route-home .mini .home-price-card {
   display: flex;
