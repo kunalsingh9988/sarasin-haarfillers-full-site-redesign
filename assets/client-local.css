@@ -1,11 +1,25 @@
 .hair-topic-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(16px, 3vw, 32px);
   margin-block: 24px;
   padding: clamp(16px, 3vw, 28px);
   background: #e6eee7;
   border-radius: 22px;
 }
-.hair-topic-panel > h2 { margin: 0 0 7px; font-size: clamp(24px,3vw,36px); }
-.hair-topic-panel > p { margin: 0 0 15px; }
+.hair-topic-copy > h2 { margin: 0 0 7px; font-size: clamp(24px,3vw,36px); }
+.hair-topic-copy > p { margin: 0 0 15px; }
+.hair-topic-comparison {
+  width: 100%;
+  max-width: 440px;
+  margin: 0;
+  justify-self: center;
+}
+.hair-topic-comparison img { display: block; width: 100%; height: auto; }
+@media (max-width: 720px) {
+  .hair-topic-panel { grid-template-columns: minmax(0, 1fr); }
+}
 .hair-topic-list { display: grid; gap: 7px; }
 .hair-topic-row {
   background: #f9faf5;

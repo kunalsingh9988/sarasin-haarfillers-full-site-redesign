@@ -52,7 +52,20 @@ def add_faq(soup, slug=None):
             soup.main.append(section)
 
 
-def hair_topics(soup):
+def hair_topics_comparison(route):
+    if route == "mannen":
+        source, height = "8905a3cd60", 653
+        alt = "De kruin van een man voor en na een haarfillerbehandeling"
+    else:
+        source, height = "fe5b164a47", 800
+        alt = "De kruin van een vrouw met blond haar voor en na een haarfillerbehandeling"
+    return block(f'''<figure class="hair-topic-comparison transformation-photo">
+      <div class="transformation-labels" aria-hidden="true"><span>Voor</span><span>Na</span></div>
+      <img src="/assets/hero-result-{source}.webp" alt="{alt}" width="800" height="{height}" loading="lazy" decoding="async">
+      </figure>''')
+
+
+def hair_topics(soup, route):
     links = soup.select("main > .audience-link")
     signs = soup.select_one("main > .client-archive:has(.wf-concerns)")
     if not links or not signs:
@@ -65,9 +78,11 @@ def hair_topics(soup):
         ("Jouw behandeltraject", "clipboard-list", "Bekijk het traject van een eerste consult tot opvolging en nazorg."),
     )
     panel = block('''<section class="wf-wrap hair-topic-panel" aria-labelledby="hair-topic-title">
-      <h2 id="hair-topic-title">Alles wat je moet weten over haaruitval</h2>
+      <div class="hair-topic-copy"><h2 id="hair-topic-title">Alles wat je moet weten over haaruitval</h2>
       <p>Van de eerste signalen tot jouw behandeltraject. Open een onderwerp om verder te lezen.</p>
-      <div class="hair-topic-list"></div></section>''')
+      <div class="hair-topic-list"></div></div></section>''')
+    panel.append(hair_topics_comparison(route))
+    topic_list = panel.select_one(".hair-topic-list")
     links[0].insert_before(panel)
     source_order = [links[0], links[2], links[1], links[3], links[4]]
     for (label, symbol, detail), source in zip(labels, source_order):
@@ -82,7 +97,7 @@ def hair_topics(soup):
         row.div.append(anchor.extract())
         if source is links[0]:
             row.div.append(signs.extract())
-        panel.div.append(row)
+        topic_list.append(row)
         source.decompose()
 
 
@@ -196,7 +211,7 @@ def apply_client_local(target):
         return
     route = target.parent.relative_to(ROOT).as_posix()
     if route in {"mannen", "vrouwen"}:
-        hair_topics(soup)
+        hair_topics(soup, route)
         if route == "vrouwen":
             for index, image in enumerate(soup.select(".audience-zones img"), 1):
                 image["src"] = f"/assets/women/pricing-zone-{index}.png"
