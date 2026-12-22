@@ -171,10 +171,15 @@ def compose(pages):
         old.replace_with(replacement)
     guide = pages['haarfiller-behandeling'].main
     remove(guide, '.hair-shop, .hair-guide-jumps, .client-care-grid .clinic-video-gallery')
-    guide.select_one('.local-faq').replace_with(fragment('''<section class="mini-band">
-      <h2>Waar kan ik een haarfillerbehandeling krijgen?</h2>
+    guide.select_one('.local-faq').replace_with(fragment('''<section class="mini-band mini-band--locations">
+      <div class="mini-band-copy"><h2>Waar kan ik een haarfillerbehandeling krijgen?</h2>
+      <p>Je bent welkom bij Sarasin Clinic in Sint-Martens-Latem en in Beveren. Tijdens een gratis consult bekijken we samen wat voor jou passend is.</p>
       <div class="mini-actions"><a class="button-primary" href="/sarasin-clinic/gent/">Sint-Martens-Latem</a>
-      <a class="button-primary" href="/sarasin-clinic/beveren/">Beveren</a></div></section>'''))
+      <a class="button-primary" href="/sarasin-clinic/beveren/">Beveren</a></div></div>
+      <div class="mini-band-media">
+      <a class="mini-band-place" href="/sarasin-clinic/gent/"><img alt="Buitengevel van Sarasin Clinic Sint-Martens-Latem" decoding="async" loading="lazy" src="/assets/clinic-media/gent-exterieur.webp"/><span>Sint-Martens-Latem</span></a>
+      <a class="mini-band-place" href="/sarasin-clinic/beveren/"><img alt="Buitengevel van Sarasin Clinic Beveren" decoding="async" loading="lazy" src="/assets/clinic-media/beveren-gevel.webp"/><span>Beveren</span></a>
+      </div></section>'''))
     remove(guide, '.closing, .guide-topic-section')
     guide.select_one('.client-aftercare').insert_after(deepcopy(gallery))
     prices = pages['prijzen'].main
