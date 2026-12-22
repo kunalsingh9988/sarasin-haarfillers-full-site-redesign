@@ -38,10 +38,27 @@
 .route-home .mini .home-transformation { max-width: 440px; }
 .route-home .mini .transformation-images { height: clamp(220px, 26vw, 335px); }
 .route-home .mini .transformation-photo {
+  position: relative;
   background: transparent;
   border: 0;
   border-radius: 16px;
 }
+.route-home .mini .transformation-photo .transformation-labels {
+  position: absolute;
+  z-index: 1;
+  inset: 16px 0 auto;
+  justify-items: center;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+}
+.route-home .mini .transformation-labels span {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+}
+.route-home .mini .transformation-photo img { object-position: center top; }
 .route-home .mini .transformation-controls {
   grid-template-columns: max-content;
   justify-content: center;
