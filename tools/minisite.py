@@ -56,10 +56,9 @@ def consultation(hero):
       <p>Je vertelt wat je merkt. De arts onderzoekt je hoofdhuid en bespreekt je opties.
       Als het medisch passend is, kan je eerste behandeling al tijdens het consult plaatsvinden.</p>
       <div class="consult-actions">{BOOK}<a href="/haarfiller-behandeling/">Zo verloopt het traject</a></div></div>
-      <figure class="consult-results">
-        <div class="consult-labels" aria-hidden="true"><span>Voor</span><span>Na</span></div>
-      </figure></section>''')
-    images = deepcopy(hero.select_one('.transformation-images'))
+      <figure class="consult-results"></figure></section>''')
+    comparison = deepcopy(hero.select_one('.transformation-photo'))
+    images = comparison.select_one('.transformation-images')
     images.append(images.img.extract())
     for i, photo in enumerate(images.select('img')):
         photo['fetchpriority'] = 'low'
@@ -67,7 +66,7 @@ def consultation(hero):
             photo['hidden'] = ''
         else:
             photo.attrs.pop('hidden', None)
-    journey.figure.append(images)
+    journey.figure.append(comparison)
     return journey
 
 
