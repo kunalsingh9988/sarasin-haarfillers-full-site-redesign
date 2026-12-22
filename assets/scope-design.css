@@ -172,21 +172,11 @@
 .reading-question:last-child { border-block-end: 1px solid var(--scope-line); }
 .scope-priority .reading-question summary {
   cursor: pointer;
-  display: block;
-  position: relative;
-  padding: 8px 30px 8px 0;
+  padding: 8px 0;
   list-style: none;
   color: var(--forest);
   min-height: 44px;
 }
-.reading-question summary::-webkit-details-marker { display: none; }
-.scope-priority .reading-question summary::after {
-  content: '+';
-  position: absolute;
-  right: 5px;
-  top: 8px;
-}
-.scope-priority .reading-question[open] summary::after { content: '−'; }
 .scope-priority .source-content .reading-question h3 { margin: 0; font-size: clamp(17px, 2vw, 23px); }
 
 .site-footer .footer-top {
@@ -212,16 +202,6 @@
   cursor: pointer;
   list-style: none;
 }
-.footer-directory summary::-webkit-details-marker { display: none; }
-.footer-directory summary span {
-  width: 10px;
-  height: 10px;
-  margin-right: 4px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: rotate(45deg);
-}
-.footer-directory[open] summary span { transform: rotate(225deg); }
 .footer-directory-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

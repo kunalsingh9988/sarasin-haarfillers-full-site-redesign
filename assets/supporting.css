@@ -316,7 +316,6 @@
 }
 
 .reading-contents summary {
-  width: fit-content;
   min-height: 44px;
   padding-block: 10px;
   color: var(--forest);

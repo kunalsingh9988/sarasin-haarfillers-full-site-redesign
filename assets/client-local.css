@@ -14,18 +14,12 @@
   scroll-margin-top: 130px;
 }
 .hair-topic-row > summary {
-  display: grid;
-  grid-template-columns: 22px minmax(0,1fr) 22px;
-  gap: 12px;
-  align-items: center;
   min-height: 44px;
   padding: 9px 12px;
   font-weight: 700;
   list-style: none;
   cursor: pointer;
 }
-.hair-topic-row > summary::-webkit-details-marker { display: none; }
-.hair-topic-row[open] > summary .ui-icon:last-child { transform: rotate(45deg); }
 .hair-topic-row > div { padding: 0 12px 12px; }
 .hair-topic-row > div > p { margin: 0 0 5px; }
 .hair-topic-row .client-archive { margin-block: 8px 0; }

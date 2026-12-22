@@ -387,10 +387,6 @@
   list-style: none;
   font-weight: 700;
 }
-.wf-disclosure summary::-webkit-details-marker { display: none; }
-.wf-disclosure .ui-icon { flex: none; width: 18px; height: 18px; }
-.wf-disclosure .wf-collapse, .wf-disclosure[open] .wf-expand { display: none; }
-.wf-disclosure[open] .wf-collapse { display: block; }
 .wf-disclosure-body { padding-bottom: 18px; max-width: 68ch; overflow-wrap: anywhere; }
 .wf-disclosure-body a { text-underline-offset: 4px; }
 .wf-disclosure-body > a { display: inline-flex; margin-right: 12px; padding-block: 5px; }

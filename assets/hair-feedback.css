@@ -280,18 +280,6 @@
   font-weight: 700;
   list-style: none;
 }
-.hair-reference > summary::-webkit-details-marker { display: none; }
-.hair-reference > summary::after {
-  content: '';
-  flex: 0 0 auto;
-  width: 9px;
-  height: 9px;
-  margin-inline-end: 4px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: rotate(45deg);
-}
-.hair-reference[open] > summary::after { transform: rotate(225deg); }
 .hair-reference .source-content img { max-height: 280px; width: auto; }
 
 @media (max-width: 750px) {
