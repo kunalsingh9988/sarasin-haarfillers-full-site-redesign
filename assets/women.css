@@ -95,6 +95,24 @@
 .wf-link:hover { text-decoration-color: currentColor; }
 .wf-link .ui-icon, .wf-book .ui-icon { flex: none; width: 1em; height: 1em; }
 
+:is(.route-mannen, .route-vrouwen) .wf-hero .wf-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: stretch;
+  gap: 10px;
+}
+
+:is(.route-mannen, .route-vrouwen) .wf-hero .wf-actions > a {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .wf-photo { margin: 0; min-width: 0; }
 .wf-photo img {
   display: block;
