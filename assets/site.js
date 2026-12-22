@@ -213,3 +213,21 @@ const revealCompactReference = () => {
 };
 window.addEventListener('hashchange', revealCompactReference);
 revealCompactReference();
+
+document.querySelectorAll('.mini-library').forEach(library => {
+  const controls = library.querySelector('.rail-controls');
+  const rail = library.querySelector('.video-preview-grid');
+  if (!controls || !rail) return;
+  controls.hidden = false;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  controls.querySelectorAll('button').forEach((button, index) => {
+    button.addEventListener('click', () => {
+      const distance = rail.firstElementChild.offsetWidth + parseFloat(getComputedStyle(rail).gap);
+      const end = rail.scrollWidth - rail.clientWidth;
+      let left = rail.scrollLeft + (index ? distance : -distance);
+      if (index && rail.scrollLeft >= end - 1) left = 0;
+      if (!index && rail.scrollLeft <= 1) left = end;
+      rail.scrollTo({ left, behavior: motion.matches ? 'instant' : 'smooth' });
+    });
+  });
+});

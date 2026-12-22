@@ -14,6 +14,7 @@ from xml.etree import ElementTree as ET
 import requests
 from bs4 import BeautifulSoup, Comment
 
+from minisite import build_minisite
 from blog_content import POSTS, TREATMENT
 from women_page import render_treatment
 from editorial_pages import apply_editorial_pages
@@ -1216,6 +1217,7 @@ def main():
     (ROOT / "content-inventory.json").write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
     write_search_files(results)
     build_local_pages()
+    build_minisite()
     print(f"Built {len(results)} routes; downloaded {len(list(ASSETS.iterdir()))} source images")
 
 

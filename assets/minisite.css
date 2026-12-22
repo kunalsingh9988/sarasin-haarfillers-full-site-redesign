@@ -1,0 +1,194 @@
+.mini {
+  --inset: max(5vw, (100vw - 1180px) / 2);
+  --space: clamp(26px, 3.3vw, 46px);
+}
+.mini .mini-band, .mini .mini-intro, .mini .mini-locations,
+.mini .mini-library, .route-home .mini > section {
+  padding: var(--space) var(--inset);
+  margin: 0;
+  width: 100%;
+  max-width: none;
+}
+.mini :is(.mini-band, .mini-intro, .mini-locations, .mini-library) :is(h1,h2),
+.route-home .mini > section h2, .mini .location-module h1 {
+  margin: 0;
+  font: 500 clamp(27px, 2.8vw, 38px)/1.12 Manrope, sans-serif;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.mini :is(.mini-band,.mini-intro,.mini-library) h1, .mini .location-module h1 {
+  font-size: clamp(34px, 4vw, 56px);
+}
+.route-home .mini .home-hero {
+  background: #e9f0e9;
+  min-height: 0;
+  gap: 5vw;
+  grid-template-columns: 1.1fr 1fr;
+}
+.route-home .mini .hero-inner { padding: 0; }
+.route-home .mini .home-hero h1 {
+  font-size: clamp(40px, 5vw, 72px);
+  letter-spacing: -.055em;
+  margin: 0 0 18px;
+  max-width: 14ch;
+  text-wrap: balance;
+}
+.route-home .mini .hero-intro { margin: 0 0 24px; max-width: 48ch; font-size: 18px; }
+.route-home .mini .hero-actions { gap: 16px 24px; }
+.route-home .mini .home-transformation { max-width: 440px; }
+.route-home .mini .transformation-images { height: clamp(220px, 26vw, 335px); }
+.route-home .mini .transformation-photo { background: #dbe6dd; border-radius: 16px; }
+.route-home .mini .transformation-controls { margin-top: 8px; }
+.route-home .mini .home-prices { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; align-items: center; }
+.route-home .mini .home-preview-heading { display: block; margin: 0; }
+.route-home .mini .home-preview-heading p { margin: 12px 0; font-size: 16px; }
+.route-home .mini .home-preview-heading a { margin: 0; }
+.route-home .mini .home-price-grid { margin: 0; display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.route-home .mini .home-price-card {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 6px;
+  min-height: 0;
+  gap: 8px;
+  background: #eef3ed;
+  border-radius: 14px;
+}
+.route-home .mini .home-price-card img { width: 72px; height: 86px; min-height: 0; object-fit: contain; margin: 0; }
+.route-home .mini .home-price-details > * { margin: 3px 0; font-size: 15px; }
+.route-home .mini .home-price-amount strong { font-size: 24px; }
+.route-home .mini .home-price-amount span { font-size: 14px; }
+.mini .mini-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  background: #17392f;
+  color: white;
+}
+.mini .mini-band :is(h1,h2,p) { color: white; max-width: 62ch; }
+.mini .mini-band h2 { max-width: 25ch; }
+.mini .mini-band p { margin: 14px 0; line-height: 1.6; }
+.mini .mini-band div > a:not(.button-primary) { color: white; text-underline-offset: 4px; }
+.mini .mini-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.mini .mini-band .button-primary, .mini .closing .button-primary,
+.mini .wf-closing .button-primary, .route-haarfiller-behandeling .mini .journey-hero .button-primary {
+  background: white;
+  color: #14372e;
+  border: 1px solid white;
+  text-align: center;
+}
+.mini .mini-band .button-primary:hover { background: #e2ece2; }
+.mini .mini-library { background: #eaf0e9; color: var(--forest); }
+.mini .mini-library .home-videos-heading { display: flex; align-items: center; gap: 16px; margin: 0 0 18px; }
+.mini .mini-library .home-videos-heading :is(h1,h2) { margin-right: auto; }
+.mini .rail-controls:not([hidden]) { display: flex; gap: 8px; }
+.mini .rail-controls button {
+  border: 1px solid #b4c7bc;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--forest);
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+  cursor: pointer;
+}
+.mini .rail-controls button:hover { background: white; }
+.mini .mini-library .video-preview-grid {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding: 0 0 12px;
+  margin: 0;
+  max-width: 100%;
+}
+.mini .mini-library .video-preview {
+  flex: 0 0 clamp(206px, 22%, 268px);
+  display: block;
+  scroll-snap-align: start;
+  background: transparent;
+  padding: 0;
+}
+.mini .mini-library .video-preview-media { aspect-ratio: 1.4; height: auto; border-radius: 14px; }
+.mini .mini-library .video-preview strong { font-size: 17px; line-height: 1.3; margin-top: 10px; }
+.mini .mini-library .video-preview-description:not(.video-dialog-description) { display: none; }
+.route-videos .mini .mini-library .video-preview-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(230px,100%),1fr)); gap: 24px 16px; }
+.route-home .mini .blog-section-head { margin-bottom: 18px; }
+.route-home .mini .blog-card img { height: clamp(110px, 13vw, 170px); object-fit: cover; }
+.route-home .mini .blog-card-copy { padding: 16px; }
+.route-home .mini .blog-card-copy h3 { margin: 0; font-size: 20px; }
+.mini .mini-locations { background: #eaf0e9; }
+.mini .mini-locations > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.mini .mini-locations iframe { width: 100%; height: 240px; border: 0; border-radius: 14px; }
+.mini .mini-locations h3 { margin: 22px 0 12px; font-size: 20px; }
+.mini .mini-intro .staff-reviews { margin-top: 24px; }
+.mini .client-care-grid { grid-template-columns: 1fr; }
+.mini .location-module, .mini .team-doctor-panel, .mini .places-module { padding: var(--space) var(--inset); }
+.mini .location-module .module-heading { margin: 0 0 24px; }
+.mini .location-module .location-photos img { max-height: 280px; object-fit: cover; }
+.mini .local-map-panel { align-items: center; }
+.mini .doctor-profiles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; align-items: start; }
+.mini .doctor-profile { margin: 0; }
+.mini .doctor-profile p { font-size: 15px; line-height: 1.45; }
+.mini .places-grid img { max-height: 220px; }
+.mini .places-module .section-kicker { display: none; }
+.mini .wf-section, .mini .hair-guide-section { padding-block: var(--space); }
+@media(max-width: 820px) {
+  .route-home .mini .home-hero, .route-home .mini .home-prices,
+  .mini .mini-locations > div, .mini .doctor-profiles { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .route-home .mini .home-hero h1 { font-size: clamp(34px, 8vw, 46px); margin-bottom: 12px; }
+  .route-home .mini .hero-intro { font-size: 16px; margin-bottom: 16px; }
+  .route-home .mini .transformation-images { height: 220px; }
+  .route-home .mini .home-price-grid { gap: 6px; }
+  .route-home .mini .home-price-card img { width: 55px; height: 68px; }
+  .route-home .mini .home-price-details > * { font-size: 14px; }
+  .route-home .mini .home-price-amount strong { display: block; font-size: 21px; }
+  .mini .mini-library .home-videos-heading { gap: 12px; }
+  .mini .mini-library .home-videos-heading h2 { width: 100%; }
+  .mini .mini-library .home-videos-heading a { margin-right: auto; }
+  .mini .mini-library .video-preview { flex-basis: 74%; }
+  .route-home .mini .blog-card { display: grid; grid-template-columns: 30% 1fr; align-items: center; }
+  .route-home .mini .blog-card img { height: 96px; width: 100%; }
+  .route-home .mini .blog-card-copy h3 { font-size: 17px; }
+  .mini .mini-band .button-primary { white-space: normal; }
+}
+.mini .mini-library .video-preview-media img { object-fit: cover; }
+.route-home .mini .home-price-details { padding: 0; }
+.route-home .mini .home-prices { background: #fffdf9; }
+.mini .mini-archive { padding: 24px var(--inset); }
+.mini .mini-archive summary { font-weight: 700; cursor: pointer; }
+.mini .mini-archive a { display: block; padding: 12px 0; }
+.mini .location-layout .location-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mini .location-layout .location-photos img { width: 100%; height: clamp(160px, 23vw, 280px); }
+.mini .location-layout .location-details { padding: 24px; }
+.mini .location-module .location-layout { align-items: center; }
+.route-haarfiller-behandeling .mini .journey-hero .hero-actions .button-primary {
+  color: white;
+  background: #16392f;
+}
+.route-home .mini .home-price-grid { align-items: stretch; }
+@media(max-width: 540px) {
+  .route-videos .mini .mini-library .video-preview-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px 12px; }
+  .route-videos .mini .mini-library .video-preview strong { font-size: 15px; }
+  .route-home .mini .home-price-details > p:not(.home-price-amount) { display: none; }
+  .route-home .mini .home-price-details h3 { font-size: 15px; }
+  .route-home .mini .home-price-card { padding: 12px 4px; }
+}
+.mini .location-module .location-details { display: grid; gap: 14px; align-content: center; justify-items: start; }
+.mini .location-module .location-details p { margin: 0; }
+.mini .location-module .location-layout { grid-template-columns: 1.25fr 1fr; }
+.mini .local-map-panel { margin: var(--space) var(--inset); max-width: none; width: auto; }
+.mini .local-map-panel .local-hours { margin-block: 16px; }
+.mini .local-map-panel .local-actions { align-items: center; }
+.mini .local-map-panel .local-actions a { margin: 0; }
+.mini .hair-suitability .inline-link { color: white; }
+@media(max-width: 800px) {
+  .mini .location-module .location-layout { grid-template-columns: 1fr; }
+  .mini .location-module .location-details { padding: 16px; }
+  .mini .location-module .location-details .button-primary { white-space: normal; }
+}

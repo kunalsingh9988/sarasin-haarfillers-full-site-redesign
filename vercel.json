@@ -1,6 +1,10 @@
 {
   "version": 2,
   "redirects": [
+    { "source": "/haarfillers/ervaringen/", "destination": "/reviews/", "permanent": true },
+    { "source": "/sarasin-clinic/ons-team/", "destination": "/sarasin-clinic/", "permanent": true },
+    { "source": "/haarfillers/ervaringen", "destination": "/reviews/", "permanent": true },
+    { "source": "/sarasin-clinic/ons-team", "destination": "/sarasin-clinic/", "permanent": true },
     { "source": "/boek-afspraak", "destination": "https://booking.sarasinclinic.com/appointment/locations?strict_subcategory_id=58", "permanent": false },
     { "source": "/boek-afspraak/", "destination": "https://booking.sarasinclinic.com/appointment/locations?strict_subcategory_id=58", "permanent": false },
     { "source": "/afspraak-boeken", "destination": "https://booking.sarasinclinic.com/appointment/locations?strict_subcategory_id=58", "permanent": false },
