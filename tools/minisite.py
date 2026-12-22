@@ -42,11 +42,11 @@ def video_library(pages):
             card.select_one('.video-preview-description').replace_with(deepcopy(description))
             grid.append(card)
     heading = gallery.select_one('.home-videos-heading')
-    heading.a['href'] = '/videos/'
-    heading.a.string = 'Alle video’s'
+    if heading.a:
+        heading.a.decompose()
     heading.append(fragment('''<div class="rail-controls" hidden>
-        <button type="button" aria-label="Vorige video’s">←</button>
-        <button type="button" aria-label="Volgende video’s">→</button></div>'''))
+        <button type="button" aria-label="Vorige video’s"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" aria-label="Volgende video’s"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>'''))
     return gallery
 
 

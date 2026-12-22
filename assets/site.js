@@ -216,16 +216,89 @@ document.querySelectorAll('.mini-library').forEach(library => {
   const controls = library.querySelector('.rail-controls');
   const rail = library.querySelector('.video-preview-grid');
   if (!controls || !rail) return;
-  controls.hidden = false;
+  const mobile = matchMedia('(max-width: 820px), (hover: none)');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const cards = [...rail.children];
+  if (!cards.length) return;
+
+  let copies = [];
+  let inView = !('IntersectionObserver' in window);
+  let distance = 0;
+  let offset = 0;
+  let lastTime = 0;
+  let frame = 0;
+
+  const tick = time => {
+    if (lastTime) {
+      offset = (offset + Math.min(time - lastTime, 50) * 0.03) % distance;
+      rail.scrollLeft = offset;
+    }
+    lastTime = time;
+    frame = requestAnimationFrame(tick);
+  };
+
+  const sync = () => {
+    const paused = !distance || !inView || document.hidden
+      || library.matches(':hover, :focus-within') || library.querySelector('dialog[open]');
+    if (paused) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      lastTime = 0;
+    } else if (!frame) {
+      offset = rail.scrollLeft % distance;
+      frame = requestAnimationFrame(tick);
+    }
+  };
+
+  const layout = () => {
+    if (distance) rail.scrollLeft %= distance;
+    copies.forEach(copy => copy.remove());
+    copies = [];
+    distance = 0;
+    controls.hidden = !mobile.matches;
+
+    const looping = !mobile.matches && !motion.matches && rail.scrollWidth > rail.clientWidth + 1;
+    rail.classList.toggle('is-looping', looping);
+    if (looping) {
+      copies = cards.map(card => {
+        const copy = card.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        copy.tabIndex = -1;
+        copy.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+        return copy;
+      });
+      rail.append(...copies);
+      distance = copies[0].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+      offset = rail.scrollLeft % distance;
+    }
+    sync();
+  };
+
   controls.querySelectorAll('button').forEach((button, index) => {
     button.addEventListener('click', () => {
-      const distance = rail.firstElementChild.offsetWidth + parseFloat(getComputedStyle(rail).gap);
+      const step = cards[0].offsetWidth + parseFloat(getComputedStyle(rail).gap);
       const end = rail.scrollWidth - rail.clientWidth;
-      let left = rail.scrollLeft + (index ? distance : -distance);
+      let left = rail.scrollLeft + (index ? step : -step);
       if (index && rail.scrollLeft >= end - 1) left = 0;
       if (!index && rail.scrollLeft <= 1) left = end;
       rail.scrollTo({ left, behavior: motion.matches ? 'instant' : 'smooth' });
     });
   });
+
+  for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) {
+    library.addEventListener(event, () => requestAnimationFrame(sync));
+  }
+  library.querySelector('dialog')?.addEventListener('close', sync);
+  document.addEventListener('visibilitychange', sync);
+  mobile.addEventListener('change', layout);
+  motion.addEventListener('change', layout);
+  window.addEventListener('resize', layout);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(rail);
+  }
+  layout();
 });

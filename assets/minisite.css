@@ -83,14 +83,24 @@
 .mini .mini-library .home-videos-heading :is(h1,h2) { margin-right: auto; }
 .mini .rail-controls:not([hidden]) { display: flex; gap: 8px; }
 .mini .rail-controls button {
+  display: grid;
+  place-items: center;
   border: 1px solid #b4c7bc;
   border-radius: 50%;
   background: transparent;
   color: var(--forest);
   width: 44px;
   height: 44px;
-  font-size: 22px;
   cursor: pointer;
+}
+.mini .rail-controls svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .mini .rail-controls button:hover { background: white; }
 .mini .mini-library .video-preview-grid {
@@ -102,6 +112,12 @@
   padding: 0 0 12px;
   margin: 0;
   max-width: 100%;
+}
+.mini .mini-library .video-preview-grid.is-looping {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
 }
 .mini .mini-library .video-preview {
   flex: 0 0 clamp(206px, 22%, 268px);
@@ -144,8 +160,7 @@
   .route-home .mini .home-price-details > * { font-size: 14px; }
   .route-home .mini .home-price-amount strong { display: block; font-size: 21px; }
   .mini .mini-library .home-videos-heading { gap: 12px; }
-  .mini .mini-library .home-videos-heading h2 { width: 100%; }
-  .mini .mini-library .home-videos-heading a { margin-right: auto; }
+  .mini .mini-library .home-videos-heading h2 { flex: 1; }
   .mini .mini-library .video-preview { flex-basis: 74%; }
   .route-home .mini .blog-card { display: grid; grid-template-columns: 30% 1fr; align-items: center; }
   .route-home .mini .blog-card img { height: 96px; width: 100%; }
