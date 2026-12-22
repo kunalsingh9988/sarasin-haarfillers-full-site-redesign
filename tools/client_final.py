@@ -253,6 +253,19 @@ def add_clinic_hours(soup, slug):
     return True
 
 
+# ------------------------------------------------- Task: closing photo cleanup
+
+def clean_closing_photo(soup):
+    """The closing photo caption repeats the image alt text verbatim, so it
+    only duplicates what screen readers already announce."""
+    removed = 0
+    for fig in soup.select(".wf-closing .wf-photo--closing"):
+        for cap in fig.select("figcaption"):
+            cap.decompose()
+            removed += 1
+    return removed
+
+
 # ------------------------------------------------------------- Task: FAQ open
 
 def open_first_faq(soup):
@@ -293,6 +306,7 @@ def apply_client_final(target):
     replace_cta(soup)
     strip_webshop_nav(soup)
     open_first_faq(soup)
+    clean_closing_photo(soup)
 
     clinic_slugs = {f"sarasin-clinic/{slug}": slug for slug in CLINICS}
     rows = CLINICS[clinic_slugs[route]]["hours_table_rows"] if route in clinic_slugs else GENERIC_HOURS_ROWS

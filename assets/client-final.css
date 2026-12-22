@@ -134,6 +134,22 @@ body .site-header .header-cta {
 .g-reviews-head > p { max-width: 62ch; }
 .audience-zones img { object-fit: contain; }
 
+/* Closing photo on the men and women pages: fill the full height of the
+   split section on desktop. Mobile keeps the aspect-ratio crop. */
+@media (min-width: 721px) {
+  body.route-mannen .wf-closing .wf-photo img,
+  body.route-vrouwen .wf-closing .wf-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+}
+
 /* Preparation and aftercare panel on the men and women pages: the before
    and after disclosures become rounded cards with padding on all sides,
    and the text link below becomes a light secondary button. */
