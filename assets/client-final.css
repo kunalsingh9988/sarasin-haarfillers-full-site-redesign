@@ -134,6 +134,47 @@ body .site-header .header-cta {
 .g-reviews-head > p { max-width: 62ch; }
 .audience-zones img { object-fit: contain; }
 
+/* Preparation and aftercare panel on the men and women pages: the before
+   and after disclosures become rounded cards with padding on all sides,
+   and the text link below becomes a light secondary button. */
+.route-mannen .wf-care .wf-disclosure,
+.route-vrouwen .wf-care .wf-disclosure {
+  border: 0;
+  border-radius: var(--radius-media);
+}
+.route-mannen .wf-care .wf-disclosure summary,
+.route-vrouwen .wf-care .wf-disclosure summary {
+  padding: 15px 18px;
+}
+.route-mannen .wf-care .wf-disclosure-body,
+.route-vrouwen .wf-care .wf-disclosure-body {
+  padding-inline: 18px;
+}
+.route-mannen .wf-care .wf-small,
+.route-vrouwen .wf-care .wf-small {
+  margin-block: 20px 6px;
+}
+.route-mannen .wf-care .wf-small .wf-link,
+.route-vrouwen .wf-care .wf-small .wf-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--action-icon-gap);
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid rgba(248, 251, 248, .6);
+  border-radius: 999px;
+  background: transparent;
+  color: #f8fbf8;
+  font-weight: 700;
+  text-decoration: none;
+}
+.route-mannen .wf-care .wf-small .wf-link:hover,
+.route-vrouwen .wf-care .wf-small .wf-link:hover {
+  box-shadow: inset 0 0 0 1px rgba(248, 251, 248, .6);
+  color: #fff;
+}
+
 /* Side padding: 72px across the site on desktop. Sections whose layout is
    split into two halves keep the compact 40px inset, and so does mobile. */
 @media (max-width: 800px) {
