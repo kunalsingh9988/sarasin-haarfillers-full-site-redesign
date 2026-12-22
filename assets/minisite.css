@@ -203,3 +203,26 @@
   .mini .location-module .location-details { padding: 16px; }
   .mini .location-module .location-details .button-primary { white-space: normal; }
 }
+
+.route-home .mini .consult-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  background: #fff;
+  color: #17382f;
+}
+.consult-copy { padding-right: clamp(32px, 5vw, 80px); }
+.consult-copy :is(h2, p), .consult-actions a:not(.button-primary) { color: inherit; }
+.consult-copy p { margin: 16px 0 22px; line-height: 1.6; }
+.consult-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; text-underline-offset: 4px; }
+.consult-actions .button-primary { background: #17382f; color: white; white-space: normal; text-align: center; }
+.consult-actions .button-primary:hover { background: #265346; }
+.consult-results { margin: 0; border-radius: 16px; overflow: hidden; background: #e9f0e9; }
+.consult-labels { display: flex; padding: 8px 0; font-weight: 700; }
+.consult-labels span { width: 50%; text-align: center; }
+.route-home .mini .consult-results .transformation-images { height: clamp(260px, 30vw, 360px); }
+@media (max-width: 820px) {
+  .route-home .mini .consult-split { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .consult-copy { padding: 0; }
+  .route-home .mini .consult-results .transformation-images { height: min(78vw, 340px); }
+}

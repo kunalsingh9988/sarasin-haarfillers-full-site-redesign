@@ -50,6 +50,27 @@ def video_library(pages):
     return gallery
 
 
+def consultation(hero):
+    journey = fragment(f'''<section class="consult-split" id="consult">
+      <div class="consult-copy"><h2>Van eerste gesprek tot behandeling</h2>
+      <p>Je vertelt wat je merkt. De arts onderzoekt je hoofdhuid en bespreekt je opties.
+      Als het medisch passend is, kan je eerste behandeling al tijdens het consult plaatsvinden.</p>
+      <div class="consult-actions">{BOOK}<a href="/haarfiller-behandeling/">Zo verloopt het traject</a></div></div>
+      <figure class="consult-results">
+        <div class="consult-labels" aria-hidden="true"><span>Voor</span><span>Na</span></div>
+      </figure></section>''')
+    images = deepcopy(hero.select_one('.transformation-images'))
+    images.append(images.img.extract())
+    for i, photo in enumerate(images.select('img')):
+        photo['fetchpriority'] = 'low'
+        if i:
+            photo['hidden'] = ''
+        else:
+            photo.attrs.pop('hidden', None)
+    journey.figure.append(images)
+    return journey
+
+
 def homepage(main, gallery):
     hero = main.select_one('.home-hero')
     remove(hero, '.home-priority-links')
@@ -63,11 +84,7 @@ def homepage(main, gallery):
     reading.h2.string = 'Wat merk jij aan je haar?'
     for card in reading.select('.blog-card'):
         remove(card, 'small, p, span')
-    journey = fragment(f'''<section class="mini-band" id="consult">
-      <div><h2>Van eerste gesprek tot behandeling</h2>
-      <p>Je vertelt wat je merkt. De arts onderzoekt je hoofdhuid en bespreekt je opties.
-      Als het medisch passend is, kan je eerste behandeling al tijdens het consult plaatsvinden.</p>
-      <a href="/haarfiller-behandeling/">Zo verloopt het traject</a></div>{BOOK}</section>''')
+    journey = consultation(hero)
     blocks = [hero.extract(), prices.extract(), deepcopy(gallery), reading.extract(), journey]
     main.clear()
     main.extend(blocks)
@@ -146,7 +163,7 @@ def compose(pages):
     results.select_one('.result-library > p').string = 'Open een foto om de resultaten van dichtbij te bekijken.'
     results.select_one('#section-3').replace_with(deepcopy(gallery))
     # Alternate women and men in both result banners.
-    photos = pages[''].select('.transformation-images img')
+    photos = pages[''].select('.home-transformation .transformation-images img')
     for old, new in zip(results.select('.transformation-images img'), [photos[1], photos[0], photos[2]]):
         replacement = deepcopy(new)
         replacement.attrs.pop('hidden', None)

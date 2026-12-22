@@ -87,9 +87,7 @@ document.querySelectorAll('.home-videos, .clinic-video-gallery').forEach((videoG
   });
 });
 
-const heroResults = document.querySelector('.home-transformation');
-
-if (heroResults) {
+document.querySelectorAll('.home-transformation, .consult-results').forEach((heroResults) => {
   const photos = [...heroResults.querySelectorAll('.transformation-images img')];
   const controls = heroResults.querySelector('.transformation-controls');
   const pause = heroResults.querySelector('.transformation-pause');
@@ -107,14 +105,14 @@ if (heroResults) {
     if (!photos[target].complete || !photos[target].naturalWidth) return;
     photos[active].hidden = true;
     photos[target].hidden = false;
-    dots[active].classList.remove('is-current');
-    dots[target].classList.add('is-current');
+    dots[active]?.classList.remove('is-current');
+    dots[target]?.classList.add('is-current');
     active = target;
   };
 
   const sync = () => {
     const autoplay = !stopped && !motion.matches;
-    pause.hidden = !autoplay;
+    if (pause) pause.hidden = !autoplay;
     clearInterval(timer);
     if (autoplay && inView && !document.hidden) timer = setInterval(advance, 3000);
   };
@@ -125,13 +123,13 @@ if (heroResults) {
     sync();
   };
 
-  pause.addEventListener('click', () => {
+  pause?.addEventListener('click', () => {
     stopped = true;
     next.focus();
     sync();
   });
-  previous.addEventListener('click', () => select(-1));
-  next.addEventListener('click', () => select(1));
+  previous?.addEventListener('click', () => select(-1));
+  next?.addEventListener('click', () => select(1));
   motion.addEventListener('change', sync);
 
   document.addEventListener('visibilitychange', sync);
@@ -143,9 +141,9 @@ if (heroResults) {
     observer.observe(heroResults);
   }
 
-  controls.hidden = false;
+  if (controls) controls.hidden = false;
   sync();
-}
+});
 
 document.querySelectorAll('.follicle-video-player').forEach((player) => {
   const video = player.querySelector('video');
