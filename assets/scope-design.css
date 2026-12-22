@@ -1,12 +1,11 @@
 /* Pages in the quotation use the same spacing, colours and reading rhythm as the treatment pages. */
 :where(.scope-priority, .scope-reading, .scope-policy) {
-  --scope-width: 1440px;
   --scope-spacing: clamp(52px, 7vw, 112px);
   --scope-line: #d9ddd5;
   --scope-mint: #e5eeea;
 }
 :is(.scope-priority, .scope-reading, .scope-policy) .hero.editorial-hero {
-  width: min(var(--scope-width), calc(100% - 2 * var(--site-gutter)));
+  width: calc(100% - 2 * var(--site-gutter));
   margin-inline: auto;
   padding: clamp(20px, 4vw, 62px) 0 clamp(28px, 4vw, 56px);
   gap: clamp(22px, 4vw, 68px);
@@ -53,7 +52,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0 clamp(14px, 4vw, 52px);
-  width: min(var(--scope-width), calc(100% - 2 * var(--site-gutter)));
+  width: calc(100% - 2 * var(--site-gutter));
   margin-inline: auto;
 }
 .scope-jumps a {
@@ -142,15 +141,14 @@
   border-top: 1px solid var(--scope-line);
 }
 :is(.scope-reading, .scope-policy, .scope-priority) .article-shell > :is(.breadcrumb, .article-lead, .article-grid) {
-  max-width: var(--scope-width);
-  margin-inline: auto;
+  margin-inline: 0;
 }
 :is(.scope-reading, .scope-policy) .article-grid .source-content {
   max-width: 80ch;
   font-size: clamp(16px, 1.27vw, 19px);
   line-height: 1.68;
 }
-:is(.scope-reading, .scope-policy) .article-grid:not(:has(.article-aside)) .source-content { margin-inline: auto; }
+:is(.scope-reading, .scope-policy) .article-grid:not(:has(.article-aside)) .source-content { margin-inline: 0; }
 :is(.scope-reading, .scope-policy) .source-content :is(h2, h3, h4) { color: var(--forest); text-wrap: pretty; }
 :is(.scope-reading, .scope-policy) .source-content blockquote {
   margin: 24px 0;
@@ -184,7 +182,7 @@
   gap: clamp(18px, 4vw, 58px);
   padding-bottom: clamp(28px, 5vw, 62px);
 }
-.site-footer :is(.footer-top, .footer-directory, .footer-bottom) { max-width: 1440px; margin-inline: auto; }
+.site-footer :is(.footer-top, .footer-directory, .footer-bottom) { margin-inline: auto; }
 .site-footer :is(.footer-top, .footer-directory) ul { list-style: none; margin: 0; padding: 0; }
 .site-footer .footer-top a { display: inline-flex; min-height: 36px; margin: 0; align-items: center; }
 .site-footer .footer-top h2 { margin-bottom: 8px; }

@@ -4,7 +4,8 @@
   align-items: start;
   gap: clamp(16px, 3vw, 32px);
   margin-block: 24px;
-  padding: clamp(16px, 3vw, 28px);
+  width: 100%;
+  padding: clamp(16px, 3vw, 28px) var(--site-gutter);
   background: #e6eee7;
   border-radius: 22px;
 }
@@ -38,7 +39,7 @@
 .hair-topic-row > div > p { margin: 0 0 5px; }
 .hair-topic-row .client-archive { margin-block: 8px 0; }
 
-.team-doctor-panel { background: #eef3ec; border: 1px solid #d4dfd4; border-radius: 22px; padding: 22px; }
+.team-doctor-panel { background: #eef3ec; box-shadow: inset 0 0 0 1px #d4dfd4; border-radius: 22px; padding: 22px var(--site-gutter); }
 .team-experiences {
   background: #e5eee7;
   border: 1px solid #c8d7cc;
@@ -76,7 +77,7 @@
 .editorial-consult-banner .button-primary { background: #eff5ec; color: #183c34; }
 
 .local-opening,.local-text,.local-map-panel,.local-faq {
-  width: min(1080px,calc(100% - 2 * var(--site-gutter)));
+  width: calc(100% - 2 * var(--site-gutter));
   margin: 18px auto;
 }
 .local-opening,.local-map-panel {
@@ -85,19 +86,19 @@
   align-items: center;
   gap: 18px;
   background: #e6eee7;
-  border: 1px solid #cbd9cf;
+  box-shadow: inset 0 0 0 1px #cbd9cf;
   border-radius: 23px;
-  padding: clamp(15px,3vw,28px);
+  width: 100%;
+  padding: clamp(15px,3vw,28px) var(--site-gutter);
 }
 .local-opening h1 { font-size: clamp(30px,5vw,55px); line-height: 1.08; }
 .local-opening img { width: 100%; max-height: 320px; object-fit: contain; border-radius: 16px; }
-.local-text { max-width: 800px; }
+.local-text p { max-width: 75ch; }
 .local-text h2 { margin: 20px 0 5px; font-size: clamp(23px,3vw,32px); }
 .local-text p,.local-map-panel p { line-height: 1.55; }
 .local-map-panel iframe { width: 100%; min-height: 240px; border: 0; border-radius: 16px; }
 .local-map-panel address { font-style: normal; font-weight: 700; }
 .local-actions { display: flex; flex-wrap: wrap; gap: 10px 15px; align-items: center; }
-.local-faq { max-width: 800px; }
 .local-faq-item { border: 1px solid #cbd9cf; border-radius: 12px; background: #f5f8f2; color: #18352d; padding: 0 12px; }
 .local-faq-item summary { cursor: pointer; padding: 10px 0; font-weight: 700; }
 .local-faq-item p { margin: 0 0 12px; }
@@ -107,6 +108,6 @@
 @media (max-width: 720px) {
   .local-opening,.local-map-panel,.editorial-article-layout { grid-template-columns: minmax(0,1fr); }
   .editorial-article-sidebar { position: static; }
-  .team-doctor-panel { padding: 12px; }
+  .team-doctor-panel { padding-block: 12px; }
   .hair-topic-panel { margin-block: 14px; }
 }

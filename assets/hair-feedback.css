@@ -68,14 +68,14 @@
 .wf-journey .wf-section-head > .wf-link { margin-top: 9px; }
 
 .hair-feedback-wrap {
-  width: min(1440px, calc(100% - 2 * var(--site-gutter)));
+  width: calc(100% - 2 * var(--site-gutter));
   margin-inline: auto;
 }
 .hair-guide-page .hero.editorial-hero { grid-template-columns: minmax(0,.45fr) minmax(0,.55fr); }
 .hair-guide-page .editorial-hero-media { background: transparent; border: 0; padding: 0; }
 .hair-guide-page .editorial-hero-media img { height: auto; width: 100%; object-fit: contain; }
 .hair-guide-page main [id] { scroll-margin-top: 76px; }
-.hair-guide-page .scope-jumps { --scope-width: var(--guide-width); --scope-line: var(--hair-line); }
+.hair-guide-page .scope-jumps { --scope-line: var(--hair-line); }
 .hair-guide-section, .hair-shop { padding-block: clamp(45px, 7vw, 102px); }
 .hair-feedback-copy { max-width: 65ch; }
 .hair-feedback-copy h2 {
@@ -230,12 +230,8 @@
   .hair-causes dl { gap: 15px; }
 }
 
-.hair-guide-page {
-  --guide-width: 1080px;
-}
-
 .hair-guide-page :is(.hair-feedback-wrap, .hero.editorial-hero, .hair-reference) {
-  width: min(var(--guide-width), calc(100% - 2 * var(--site-gutter)));
+  width: calc(100% - 2 * var(--site-gutter));
   margin-inline: auto;
 }
 
@@ -260,7 +256,6 @@
 .hair-education .hair-animation-grid { width: min(100%, 820px); }
 
 .hair-guide-page .next-steps { padding-block: clamp(28px, 4vw, 48px); }
-.hair-guide-page .next-steps > :is(h2, div) { max-width: var(--guide-width); margin-inline: auto; }
 .hair-guide-page .next-steps > div { margin-top: 16px; }
 .hair-guide-page .next-card-media { max-height: 160px; }
 .hair-guide-page .closing { min-height: 0; }

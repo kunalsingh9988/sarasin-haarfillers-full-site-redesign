@@ -29,7 +29,7 @@
 
 .support-page.hair-guide-page .hero.journey-hero {
   align-items: center;
-  padding: clamp(18px, 3vw, 36px);
+  padding-block: clamp(18px, 3vw, 36px);
   gap: clamp(20px, 3vw, 36px);
 }
 .journey-overview {
@@ -73,7 +73,11 @@
 
 .blog-compact-grid { margin-block: 18px 24px; }
 .blog-compact-grid .blog-card { scroll-margin-top: 90px; }
-.blog-index .blog-index-intro { padding: clamp(18px, 3vw, 32px); }
+.blog-index .blog-index-intro {
+  max-width: none;
+  margin-inline: calc(-1 * var(--site-gutter));
+  padding: clamp(18px, 3vw, 32px) var(--site-gutter);
+}
 .blog-index .blog-index-intro h1,.blog-entry .blog-entry-intro h1 { font-size: clamp(30px, 4vw, 52px); }
 .blog-entry .support-blog-hero { background: transparent; border: 0; padding: 0; margin: 0; }
 .blog-entry .blog-cover img { height: auto; max-height: 350px; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
@@ -91,7 +95,7 @@
 @media (min-width: 900px) {
   body:not(.route-home) main :is(.editorial-hero, .wf-hero) { margin-top: 10px; }
   body:not(.route-home) main .editorial-hero:not(.journey-hero) {
-    padding: clamp(18px, 2.5vw, 38px);
+    padding-block: clamp(18px, 2.5vw, 38px);
     gap: clamp(22px, 4vw, 48px);
     min-height: 0;
   }
@@ -153,7 +157,8 @@
   .support-page.hair-guide-page .hero.journey-hero { grid-template-columns: minmax(0,1fr); }
 }
 
-.compact-reference { width: min(1180px,calc(100% - 2 * var(--site-gutter))); margin: 18px auto; }
+.compact-reference { width: calc(100% - 2 * var(--site-gutter)); margin: 18px auto; }
+.compact-reference > .article-shell { padding-inline: 0; }
 .compact-reference summary {
   padding: 14px 18px;
   background: var(--support-light);
@@ -182,7 +187,7 @@
 @media (min-width: 900px) {
   .support-page:is(.route-faq,.route-sarasin-clinic) main .editorial-hero:not(.journey-hero) {
     margin-top: 10px;
-    padding: 19px 28px;
+    padding-block: 19px;
   }
   .support-page:is(.route-faq,.route-sarasin-clinic) main .editorial-hero-media img { height: 168px; }
   .support-page:is(.route-faq,.route-sarasin-clinic) main .scope-jumps { margin-top: 10px; }
@@ -193,7 +198,7 @@
   .route-voor-en-na .results-feature .wf-results { padding-block: 27px; }
   .route-voor-en-na .results-feature .wf-compare-frame { width: min(100%, var(--wf-compare-width), calc(280px * var(--wf-compare-ratio))); }
   .route-voor-en-na .results-feature .wf-slider-label { padding-block: 0; }
-  .route-blog .blog-index .blog-index-intro { padding: 16px 22px; }
+  .route-blog .blog-index .blog-index-intro { padding-block: 16px; }
   .route-blog .blog-index .blog-index-intro p { margin-block: 6px; }
   .route-blog .blog-index .blog-topics { margin-block: 8px 0; }
   .route-blog .blog-index .blog-topics a { padding-block: 5px; }

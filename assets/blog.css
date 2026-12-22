@@ -127,7 +127,6 @@
 .blog-section-head h2 { max-width: 24ch; }
 .blog-section :focus-visible { outline: 2px solid var(--consult-bg); outline-offset: 3px; }
 
-.blog-entry { max-width: 1096px; margin-inline: auto; }
 .blog-breadcrumb { margin: 0 0 24px; color: #43574f; font-size: 14px; }
 .blog-entry-intro { margin-bottom: 26px; }
 .blog-cover { margin: 0 0 36px; }
