@@ -211,3 +211,12 @@ body .site-header .header-cta {
 .local-map-panel {
   --site-gutter: 40px;
 }
+
+/* Video preview cards are transparent link boxes; the media thumbnail inside
+   already carries its own rounding. supporting.css rounds and clips the card
+   itself, and because the caption sits flush with the card edges the rounded
+   corners slice through the caption text. Let the text render in full. */
+.support-page .video-preview-grid > .video-preview {
+  overflow: visible;
+  border-radius: 0;
+}
