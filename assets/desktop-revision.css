@@ -113,7 +113,7 @@
   body:not(.route-home) main.women-feature { --wf-pad: clamp(26px, 4vw, 54px); --wf-gap: clamp(20px, 4vw, 56px); }
   .women-feature .wf-hero { padding-block: 10px 20px; }
   .women-feature .wf-breadcrumb { margin-bottom: 12px; }
-  .women-feature .wf-hero .wf-lead { margin-top: 10px; font-size: clamp(16px, 1.45vw, 20px); }
+  .women-feature .wf-hero .wf-lead { margin-top: 10px; }
   .women-feature .wf-actions { margin-top: 14px; }
   .women-feature .wf-hero .wf-photo img { max-height: 285px; }
   .women-feature :is(.wf-section, .wf-closing) h2 { font-size: clamp(28px, 3vw, 44px); }
@@ -194,7 +194,7 @@
   .route-voor-en-na .results-feature .wf-compare-frame { width: min(100%, var(--wf-compare-width), calc(280px * var(--wf-compare-ratio))); }
   .route-voor-en-na .results-feature .wf-slider-label { padding-block: 0; }
   .route-blog .blog-index .blog-index-intro { padding: 16px 22px; }
-  .route-blog .blog-index .blog-index-intro p { margin-block: 6px; font-size: 16px; }
+  .route-blog .blog-index .blog-index-intro p { margin-block: 6px; }
   .route-blog .blog-index .blog-topics { margin-block: 8px 0; }
   .route-blog .blog-index .blog-topics a { padding-block: 5px; }
   .support-page.route-prijzen .price-module { padding-block: 26px; }

@@ -67,7 +67,7 @@
   color: var(--wf-muted);
 }
 .wf-hero h1 { font-size: clamp(46px, 5vw, 77px); max-width: 12ch; }
-.wf-hero .wf-lead { margin-top: clamp(15px, 2vw, 26px); max-width: 37ch; }
+.women-feature .wf-hero .wf-lead { font-size: var(--hero-subheading-size); margin-top: clamp(15px, 2vw, 26px); max-width: 37ch; }
 .wf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px 22px; margin-top: 26px; }
 .women-feature .wf-book {
   display: inline-flex;
@@ -424,7 +424,7 @@
   .wf-breadcrumb { margin-bottom: 15px; }
   .wf-hero .wf-kicker { margin-bottom: 8px; }
   .wf-hero h1 { max-width: 18ch; font-size: clamp(38px, 9vw, 54px); }
-  .wf-hero .wf-lead { margin-top: 12px; }
+  .women-feature .wf-hero .wf-lead { margin-top: 12px; }
   .wf-hero .wf-actions { gap: 8px 16px; margin-top: 16px; }
   .wf-photo--hero img { aspect-ratio: 1.25; }
   .wf-sticky > div { flex-wrap: nowrap; justify-content: space-between; gap: 5px; }
