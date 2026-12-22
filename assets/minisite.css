@@ -37,8 +37,19 @@
 .route-home .mini .hero-actions { gap: 16px 24px; }
 .route-home .mini .home-transformation { max-width: 440px; }
 .route-home .mini .transformation-images { height: clamp(220px, 26vw, 335px); }
-.route-home .mini .transformation-photo { background: #dbe6dd; border-radius: 16px; }
-.route-home .mini .transformation-controls { margin-top: 8px; }
+.route-home .mini .transformation-photo {
+  background: transparent;
+  border: 0;
+  border-radius: 16px;
+}
+.route-home .mini .transformation-controls {
+  grid-template-columns: max-content;
+  justify-content: center;
+  margin-top: 12px;
+}
+.route-home .mini .transformation-prev,
+.route-home .mini .transformation-actions,
+.route-home .mini .home-transformation figcaption { display: none; }
 .route-home .mini .home-prices { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; align-items: center; }
 .route-home .mini .home-preview-heading { display: block; margin: 0; }
 .route-home .mini .home-preview-heading p { margin: 12px 0; font-size: 16px; }
