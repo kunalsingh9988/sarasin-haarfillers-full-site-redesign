@@ -12,11 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 GUIDE = "/haarfiller-behandeling/"
 RESULTS = "/voor-en-na/"
 JOURNEY = (
-    ("wat-je-merkt", "Wat je merkt", "Je haar wordt dunner, je scheiding wordt breder of je verliest meer haar."),
-    ("het-haarconsult", "Haarconsult", "Je behandelaar bekijkt je hoofdhuid en bespreekt mogelijke oorzaken."),
-    ("eerste-behandeling", "Eerste behandeling", "Past Hairfiller bij je? Dan bepalen jullie de behandelzones en het plan."),
-    ("opvolging", "Opvolging", "Samen volg je het verloop en bespreek je vervolgsessies of onderhoud."),
-    ("journey-aftercare", "Nazorg", "Je krijgt advies voor thuis, afgestemd op jouw behandeling."),
+    ("wat-je-merkt", "Herkennen van de signalen", "Je haar wordt dunner, je scheiding wordt breder of je verliest meer haar."),
+    ("het-haarconsult", "Haarconsult", "Ons team onderzoekt je hoofdhuid en bespreekt de mogelijke oorzaken van je haaruitval."),
+    ("eerste-behandeling", "Starttraject", "Een standaard Hairfiller-traject bestaat uit minimaal drie sessies met een tussenpoos van twee weken. Afhankelijk van je behoefte kunnen tot zes sessies nodig zijn."),
+    ("opvolging", "Onderhoud", "De meeste mannen komen elke vier maanden terug voor één onderhoudssessie om hun resultaat te behouden. Voor vrouwen kunnen één of twee sessies per jaar voldoende zijn."),
 )
 TOPICS = (
     ("overbehandeling", "Doel en geschiktheid", "#voor-wie", "Wat Hairfiller voor bestaand haar kan betekenen."),

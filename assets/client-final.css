@@ -334,3 +334,159 @@ body .site-header .header-cta {
     font-size: 12.5px;
   }
 }
+
+/* Swipeable before/after results rail on the men and women pages: the photos
+   are visible immediately in a horizontal scroll-snap track instead of behind
+   a separate results banner or comparison module. */
+.result-rail .result-rail-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-block-end: 18px;
+}
+
+.result-rail .result-rail-head h2 {
+  margin: 0;
+}
+
+.result-rail-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding: 0 0 12px;
+  max-width: 100%;
+  mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+
+.result-rail-item {
+  flex: 0 0 clamp(215px, 26%, 300px);
+  margin: 0;
+  scroll-snap-align: start;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--hair-light, #e8ede6);
+}
+
+.result-rail-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+@media (max-width: 800px) {
+  .result-rail-item {
+    flex-basis: 68%;
+  }
+}
+
+/* Aftercare on the treatment page: four compact icon cards present every stage
+   of the aftercare directly on the page instead of a definition list. */
+.care-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-block: 20px 8px;
+}
+
+.care-card {
+  background: var(--white, #ffffff);
+  border-radius: 16px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 1px 2px rgba(15, 42, 34, 0.05);
+}
+
+.care-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--hair-light, #e8ede6);
+  color: var(--forest, #1c4434);
+  font-size: 20px;
+}
+
+.care-card h3 {
+  margin: 4px 0 0;
+  font-size: 1.02rem;
+  line-height: 1.3;
+}
+
+.care-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--muted, #40544b);
+}
+
+.care-card .inline-link {
+  margin-block-start: auto;
+  padding-block-start: 6px;
+}
+
+@media (max-width: 980px) {
+  .care-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .care-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Compact aftercare stages inside the men/women disclosure rows: essential
+   information is visible on the first click instead of behind another link. */
+.wf-care-stages {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.wf-care-stages li {
+  margin: 0;
+  padding-inline-start: 14px;
+  position: relative;
+}
+
+.wf-care-stages li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+/* Kennisbank and blog articles: imported source images rendered at their full
+   intrinsic size (up to 2000px square), which dwarfs the text column. Cap them
+   so the pages read like the blog layout, while leaving curated galleries at
+   their intended full-width treatment. */
+.article-shell .source-content img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 540px;
+  margin-inline: auto;
+}
+
+.article-shell .source-content :where(.source-results-gallery, .gent-clinic-gallery, .results-grid, .review-mosaic) img {
+  width: 100%;
+  max-height: none;
+  margin-inline: 0;
+}

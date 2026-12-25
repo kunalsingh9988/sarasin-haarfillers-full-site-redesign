@@ -8,15 +8,12 @@ TREATMENT_PATH = "/haarfiller-behandeling/"
 TREATMENT_TITLE = "Hoe werkt Hairfiller? Van haarconsult tot behandeling"
 TREATMENT_DESCRIPTION = (
     "Volg het Hairfiller-traject, van dunner wordend haar en het eerste haarconsult tot behandeling en nazorg. "
-    "Lees over haaruitval, haarzakjes, minoxidil, finasteride en dutasteride."
+    "Lees over haaruitval, haarzakjes en hoe een behandeltraject eruitziet."
 )
 SHOP = "https://www.sarasin.shop/"
 COLLAGEN = SHOP + "products/collageen"
 CLINIC = "https://sarasinclinic.com/behandelingen/"
 TRANSPLANT = CLINIC + "haartransplantatie/"
-MEDICINE_GUIDELINE = "https://onlinelibrary.wiley.com/doi/10.1111/jdv.14624"
-EMA = "https://www.ema.europa.eu/en/medicines/dhpc/finasteride-dutasteride"
-FAGG = "https://www.fagg.be/sites/default/files/2025-2%20VIG-news%20NL_DEF%20new%20.pdf#page=7"
 HAIR_LOSS = "https://www.thuisarts.nl/haaruitval/ik-heb-haaruitval-wat-kan-zijn"
 MEDIA = "/assets/hair-education/"
 PRODUCTS_IN_DEVELOPMENT = (
@@ -121,18 +118,6 @@ def treatment_journey(book_href):
           <a class="inline-link" href="/blog/waarom-valt-mijn-haar-uit/">Lees meer over oorzaken van haaruitval</a>
           <a class="inline-link hair-secondary-source" href="{HAIR_LOSS}">Bron: Thuisarts</a>
         </div>
-      </div>
-    </section>
-    <section class="hair-guide-section hair-medication" id="medicatie-bij-haaruitval">
-      <div class="hair-feedback-wrap">
-        <div class="hair-feedback-copy"><h2>Wanneer bespreekt een arts medicatie bij haaruitval?</h2>
-          <p>Dat hangt af van de oorzaak, je medische voorgeschiedenis en het verwachte voordeel en risico. Deze opties komen vooral aan bod bij erfelijke haaruitval.</p></div>
-        <div class="hair-medicine-list">
-          <details><summary>Minoxidil</summary><p>Bij erfelijke haaruitval kan een arts minoxidil voor op de hoofdhuid bespreken. De geschikte vorm hangt onder meer af van je gezondheid en hoe je hoofdhuid erop reageert.</p></details>
-          <details><summary>Finasteride</summary><p>Een arts kan bij sommige mannen met beginnende erfelijke haaruitval finasteride bespreken. In België hebben de tabletten voor deze indicatie een ongunstige risico-batenbeoordeling van het FAGG. Bespreek de beschikbare vormen, bijwerkingen en waarschuwingen over stemming met je arts.</p></details>
-          <details><summary>Dutasteride</summary><p>In geselecteerde gevallen kan een specialist dutasteride voor erfelijke haaruitval overwegen. Dat gebruik valt in België buiten de goedgekeurde indicatie. Een specialist beoordeelt of het verwachte voordeel opweegt tegen de risico’s en bespreekt de waarschuwingen over stemming.</p></details>
-        </div>
-        <p class="hair-guide-sources"><a href="{MEDICINE_GUIDELINE}">Europese behandelrichtlijn</a><a href="{FAGG}">FAGG</a><a href="{EMA}">EMA</a></p>
       </div>
     </section>
     {collagen_panel()}'''

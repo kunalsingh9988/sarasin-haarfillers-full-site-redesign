@@ -119,7 +119,10 @@ def clinic(main, team):
     main.append(fragment(f'''<section class="mini-band"><div><h1>Over Sarasin Clinic</h1>
       <p>Bij Sarasin Clinic voeren ervaren artsen de haarfillerbehandelingen uit.
       Tijdens een consult onderzoeken ze je hoofdhuid en bespreken ze wat bij je past.</p></div>{BOOK}</section>'''))
-    main.extend([doctors, places])
+    for card in doctors.select('article.doctor-profile'):
+        if 'Toma' in card.get_text():
+            card.decompose()
+    main.extend([places, doctors])
 
 
 def location(main):

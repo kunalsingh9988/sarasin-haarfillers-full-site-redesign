@@ -9,10 +9,10 @@ GUIDE = "/haarfiller-behandeling/"
 AFTERCARE_BLOG = ("Was je haar niet op de dag van je Hairfillerbehandeling. Vraag je behandelaar wanneer "
                   "je je haar weer mag wassen, wanneer je mag sporten en hoe je je hoofdhuid verzorgt.")
 CARE = (
-    ("Op de behandeldag", "Was je haar niet en sport niet op de dag van je behandeling. Volg de instructies van je behandelaar over wanneer je weer mag wassen of sporten en of je je hoofdhuid mag masseren."),
-    ("Hoe kan je hoofdhuid aanvoelen?", "Lichte warmte of jeuk kan voorkomen. Neem bij vragen of aanhoudende klachten contact op met de clinic."),
-    ("Vervolgsessies", "De tweede sessie wordt doorgaans twee weken na de eerste gepland. Meestal start je met drie tot vier sessies. Meer dan zes sessies worden alleen overwogen als dat nodig is."),
-    ("Onderhoud", "Onderhoud wordt vaak om de vier maanden besproken. Afhankelijk van de situatie kan het interval voor vrouwen vijf tot zes maanden zijn en voor mannen drieënhalf tot vier maanden. Je behandelaar stemt het schema op jou af."),
+    ("Op de behandeldag", "Was je haar niet, sport niet en masseer je hoofdhuid niet."),
+    ("Direct na de behandeling", "Je hoofdhuid kan warm aanvoelen. Op de injectieplaatsen kunnen kleine, tijdelijke bultjes zichtbaar zijn."),
+    ("De dag erna", "Je kunt je normale activiteiten hervatten, inclusief je haar wassen en sporten."),
+    ("Vervolg en onderhoud", "Tijdens het starttraject kom je elke twee weken terug. Daarna volgt een individueel onderhoudsschema, afgestemd op jouw resultaat."),
 )
 ZONES = ("/assets/source/da7bea1536.png", "/assets/source/849b45965c.png", "/assets/source/5b34bb13a8.png")
 AFTERCARE_VIDEO = (
