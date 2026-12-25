@@ -10,7 +10,7 @@ AFTERCARE_BLOG = ("Was je haar niet op de dag van je Hairfillerbehandeling. Vraa
                   "je je haar weer mag wassen, wanneer je mag sporten en hoe je je hoofdhuid verzorgt.")
 CARE = (
     ("Op de behandeldag", "Was je haar niet, sport niet en masseer je hoofdhuid niet."),
-    ("Direct na de behandeling", "Je hoofdhuid kan warm aanvoelen. Op de injectieplaatsen kunnen kleine, tijdelijke bultjes zichtbaar zijn."),
+    ("Direct na de behandeling", "Je hoofdhuid kan warm aanvoelen of licht jeuken. Op de injectieplaatsen kunnen kleine, tijdelijke bultjes zichtbaar zijn."),
     ("De dag erna", "Je kunt je normale activiteiten hervatten, inclusief je haar wassen en sporten."),
     ("Vervolg en onderhoud", "Tijdens het starttraject kom je elke twee weken terug. Daarna volgt een individueel onderhoudsschema, afgestemd op jouw resultaat."),
 )

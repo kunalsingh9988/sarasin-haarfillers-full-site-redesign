@@ -191,27 +191,6 @@ body .site-header .header-cta {
   color: #fff;
 }
 
-/* Side padding: 72px across the site on desktop. Sections whose layout is
-   split into two halves keep the compact 40px inset, and so does mobile. */
-@media (max-width: 800px) {
-  :root { --site-gutter: 40px; }
-}
-
-.route-home .home-hero,
-.consult-split,
-.wf-hero,
-.closing,
-.wf-closing,
-.wf-results,
-.journey-hero,
-.review-hero,
-.shared-compact,
-.local-visit,
-.local-opening,
-.local-map-panel {
-  --site-gutter: 40px;
-}
-
 /* Video preview cards are transparent link boxes; the media thumbnail inside
    already carries its own rounding. supporting.css rounds and clips the card
    itself, and because the caption sits flush with the card edges the rounded
@@ -445,32 +424,65 @@ body .site-header .header-cta {
   }
 }
 
-/* Compact aftercare stages inside the men/women disclosure rows: essential
-   information is visible on the first click instead of behind another link. */
-.wf-care-stages {
-  list-style: none;
-  margin: 0 0 10px;
-  padding: 0;
+.audience-care-before {
+  margin-block: 16px 0;
+  color: var(--white);
+}
+
+.audience-care-before h3,
+.audience-care-before p {
+  margin-block: 0 4px;
+}
+
+.wf-care .care-card,
+.wf-care .care-card h3,
+.wf-care .care-card a {
+  color: var(--forest);
+}
+
+.hair-topic-journey {
+  margin-block: 16px 0;
+}
+
+.hair-topic-journey h3 {
+  margin-block: 0 6px;
+}
+
+.hair-topic-journey ol {
+  margin-block: 0 8px;
+  padding-inline-start: 24px;
+}
+
+.hair-topic-journey li + li {
+  margin-block-start: 6px;
+}
+
+.route-home .home-hero .transformation-dots {
+  gap: 0;
+}
+
+.route-home .home-hero button.transformation-dot {
   display: grid;
-  gap: 8px;
+  place-items: center;
+  width: 36px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
-.wf-care-stages li {
-  margin: 0;
-  padding-inline-start: 14px;
-  position: relative;
-}
-
-.wf-care-stages li::before {
+.route-home .home-hero button.transformation-dot::after {
   content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: 0.62em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.55;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: #a6b9ac;
+}
+
+.route-home .home-hero button.transformation-dot.is-current::after {
+  width: 18px;
+  background: var(--forest);
 }
 
 /* Kennisbank and blog articles: imported source images rendered at their full
@@ -495,4 +507,37 @@ body .site-header .header-cta {
    single calm notice rather than a stretched grid cell. */
 .care-grid--before {
   grid-template-columns: minmax(0, 460px);
+}
+
+.pricing-clinic-links {
+  padding: 24px var(--site-gutter);
+  background: var(--paper);
+}
+
+.pricing-clinic-links h2 {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 2vw, 26px);
+}
+
+.pricing-clinic-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blog-entry.hair-question-entry .support-blog-hero .blog-cover img {
+  width: auto;
+  max-width: min(100%, 640px);
+  height: auto;
+  max-height: 300px;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.hair-question-entry .blog-article-summary .hero-intro {
+  margin: 4px 0 0;
+  font-size: var(--hero-subheading-size);
 }

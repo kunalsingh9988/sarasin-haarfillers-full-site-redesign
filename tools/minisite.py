@@ -1,10 +1,14 @@
 """Compose the compact review pages after the editorial build."""
 from copy import deepcopy
+from html import escape
 from pathlib import Path
 import json
 import re
 
 from bs4 import BeautifulSoup
+
+from client_feedback import CARE
+from desktop_revision import JOURNEY
 
 ROOT = Path(__file__).resolve().parents[1]
 TEAM = 'sarasin-clinic/ons-team'
@@ -118,7 +122,7 @@ def clinic(main, team):
     main.clear()
     main.append(fragment(f'''<section class="mini-band"><div><h1>Over Sarasin Clinic</h1>
       <p>Bij Sarasin Clinic voeren ervaren artsen de haarfillerbehandelingen uit.
-      Tijdens een consult onderzoeken ze je hoofdhuid en bespreken ze wat bij je past.</p></div>{BOOK}</section>'''))
+      Tijdens een consult onderzoekt ons team je hoofdhuid en bespreken we wat bij je past.</p></div>{BOOK}</section>'''))
     for card in doctors.select('article.doctor-profile'):
         if 'Toma' in card.get_text():
             card.decompose()
@@ -209,6 +213,68 @@ def compose(pages):
         remove(pages[route], '.local-hours-note')
 
 
+GUIDE = "/haarfiller-behandeling/"
+PREPARATION = ("Kom met een schone hoofdhuid, zonder gel, haarlak of haarvezels. "
+               "Ons team bespreekt vóór de behandeling eventuele allergieën en gezondheidsinformatie met je.")
+FOLLICLE_SCOPE = ("Hairfiller is bedoeld voor zones met bestaande, levensvatbare haarzakjes. "
+                  "Een haarzakje dat blijvend is vernietigd, kan Hairfiller niet herstellen.")
+
+
+def latest_client_pass(pages):
+    home_dots = pages[''].select_one('.home-hero .transformation-dots')
+    if home_dots and not home_dots.button:
+        home_dots.attrs.pop('aria-hidden', None)
+        home_dots.attrs.update(role='group', **{'aria-label': 'Kies een voor-en-naresultaat'})
+        for index, dot in enumerate(home_dots.select('.transformation-dot'), 1):
+            dot.name = 'button'
+            dot.attrs.update(type='button', **{'aria-label': f'Resultaat {index}',
+                                               'aria-pressed': 'true' if index == 1 else 'false'})
+
+    guide = pages['haarfiller-behandeling']
+    if scope := guide.select_one('.hair-suitability .hair-feedback-copy > p'):
+        scope.string = FOLLICLE_SCOPE
+    price_location = pages['prijzen'].main.select_one('.local-faq')
+    if price_location:
+        price_location.replace_with(fragment('''<section class="pricing-clinic-links" aria-labelledby="pricing-clinic-title">
+          <h2 id="pricing-clinic-title">Waar kan ik een Hairfillerbehandeling krijgen?</h2>
+          <ul><li><a class="inline-link" href="/sarasin-clinic/gent/">Sint-Martens-Latem (Gent)</a></li>
+          <li><a class="inline-link" href="/sarasin-clinic/beveren/">Beveren (Antwerpen)</a></li></ul>
+        </section>'''))
+
+    icons = ('droplets', 'zap', 'sun', 'calendar-sync')
+    cards = ''.join(
+        f'<div class="care-card"><span class="care-icon" aria-hidden="true">'
+        f'<svg class="ui-icon" focusable="false"><use href="/assets/lucide.svg#{icon}"></use></svg></span>'
+        f'<h3>{escape(title)}</h3><p>{escape(copy)}</p></div>'
+        for (title, copy), icon in zip(CARE, icons)
+    )
+    for route in ('mannen', 'vrouwen'):
+        page = pages[route]
+        if care := page.select_one('.wf-care-grid'):
+            care.replace_with(fragment(f'''<div class="audience-care">
+                <div class="audience-care-before"><h3>Voor je behandeling</h3><p>{PREPARATION}</p></div>
+                <div class="care-grid">{cards}</div></div>'''))
+            if more := page.select_one('.wf-care .wf-small a'):
+                more['href'] = GUIDE + '#haarfiller-traject'
+                more.find(string=True).replace_with('Bekijk het behandeltraject ')
+        panel = page.select_one('.hair-topic-panel')
+        if not panel:
+            continue
+        if topic_intro := panel.select_one('.hair-topic-copy p'):
+            topic_intro.string = 'Open een onderwerp voor uitleg over haaruitval en Hairfiller.'
+        for detail in panel.select('details'):
+            if detail.summary.get_text(strip=True) != 'Jouw behandeltraject':
+                continue
+            steps = [copy for _, _, copy in JOURNEY]
+            steps[-1] = steps[-1].split(' Voor vrouwen')[0] if route == 'mannen' else (
+                'Voor vrouwen kunnen één of twee onderhoudssessies per jaar voldoende zijn.'
+            )
+            items = ''.join(f'<li><strong>{title}</strong> {escape(copy)}</li>'
+                            for (_, title, _), copy in zip(JOURNEY, steps))
+            detail.replace_with(fragment(f'<section class="hair-topic-journey"><h3>Jouw behandeltraject</h3>'
+                                         f'<ol>{items}</ol></section>'))
+
+
 def build_minisite():
     routes = ['', 'mannen', 'vrouwen', 'voor-en-na', 'prijzen', 'haarfiller-behandeling',
               'reviews', 'sarasin-clinic', TEAM, STORIES, *CLINICS, 'videos',
@@ -233,6 +299,7 @@ def build_minisite():
                 if isinstance(obj, dict) and obj.get('@type') == 'WebPage':
                     obj['name'] = page.h1.get_text(' ', strip=True)
                     data.string = json.dumps(obj, ensure_ascii=False)
+    latest_client_pass(pages)
     for route, page in pages.items():
         if route not in (TEAM, STORIES):
             (ROOT / route / 'index.html').write_text(str(page))

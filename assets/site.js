@@ -100,15 +100,18 @@ document.querySelectorAll('.home-transformation, .consult-results').forEach((her
   let inView = !('IntersectionObserver' in window);
   let timer;
 
-  const advance = (direction = 1) => {
-    const target = (active + direction + photos.length) % photos.length;
+  const show = (target) => {
     if (!photos[target].complete || !photos[target].naturalWidth) return;
     photos[active].hidden = true;
-    photos[target].hidden = false;
     dots[active]?.classList.remove('is-current');
+    if (dots[active]?.matches('button')) dots[active].setAttribute('aria-pressed', 'false');
+    photos[target].hidden = false;
     dots[target]?.classList.add('is-current');
+    if (dots[target]?.matches('button')) dots[target].setAttribute('aria-pressed', 'true');
     active = target;
   };
+
+  const advance = (direction = 1) => show((active + direction + photos.length) % photos.length);
 
   const sync = () => {
     const autoplay = !stopped && !motion.matches;
@@ -130,6 +133,14 @@ document.querySelectorAll('.home-transformation, .consult-results').forEach((her
   });
   previous?.addEventListener('click', () => select(-1));
   next?.addEventListener('click', () => select(1));
+  dots.forEach((dot, index) => {
+    if (!dot.matches('button')) return;
+    dot.addEventListener('click', () => {
+      stopped = true;
+      show(index);
+      sync();
+    });
+  });
   motion.addEventListener('change', sync);
 
   document.addEventListener('visibilitychange', sync);

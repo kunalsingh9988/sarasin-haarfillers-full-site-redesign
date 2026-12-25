@@ -141,6 +141,41 @@ def article_layout(soup):
     article.append(banner)
 
 
+def hair_question_article(soup):
+    hero = soup.select_one("main > .editorial-hero")
+    shell = soup.select_one("main > .article-shell")
+    if not hero or not shell or not shell.select_one(".reading-flow .source-content"):
+        return False
+
+    entry = block('<article class="blog-section blog-entry shop-editorial hair-question-entry">'
+                  '<div class="support-blog-hero"><header class="blog-entry-intro"></header></div></article>')
+    entry["id"] = shell["id"]
+    if not soup.head.select_one('link[href="/assets/blog.css"]'):
+        soup.head.select_one('link[href="/assets/supporting.css"]').insert_before(
+            block('<link rel="stylesheet" href="/assets/blog.css">'))
+    if breadcrumb := shell.select_one(".breadcrumb"):
+        breadcrumb.name = "nav"
+        breadcrumb["class"] = ["blog-breadcrumb"]
+        entry.insert(0, breadcrumb.extract())
+    intro = entry.select_one(".blog-entry-intro")
+    for heading in hero.select(".hero-inner > h1, .hero-inner > .medical-byline"):
+        intro.append(heading.extract())
+    if cover := hero.select_one(".editorial-hero-media"):
+        cover["class"] = ["blog-cover"]
+        entry.select_one(".support-blog-hero").append(cover.extract())
+    contents = shell.select_one(".reading-contents").extract()
+    contents["class"].append("blog-article-contents")
+    note = block('<div class="blog-article-summary"><strong>In het kort</strong></div>')
+    note.append(hero.select_one(".hero-intro").extract())
+    body = shell.select_one(".reading-flow").extract()
+    body["class"].append("blog-entry-body")
+    entry.extend([note, contents, body])
+    hero.replace_with(entry)
+    shell.decompose()
+    article_layout(soup)
+    return True
+
+
 def location_details(soup, slug):
     _, city, address, _, travel = CLINICS[slug]
     query = f"Sarasin Clinic {city}, {address}"
@@ -228,6 +263,8 @@ def apply_client_local(target):
         add_faq(soup, "beveren" if route == "haarfillers/haarkliniek-antwerpen" else None)
         if route not in {".", "videos", "prijzen", "voor-en-na", "haarfillers/ervaringen", "haarfillers/haarkliniek-antwerpen"}:
             add_byline(soup)
+    if route.startswith("faq/"):
+        hair_question_article(soup)
     footer_links(soup)
     soup.main["data-client-local"] = ""
     soup.head.append(block('<link rel="stylesheet" href="/assets/client-local.css">'))
