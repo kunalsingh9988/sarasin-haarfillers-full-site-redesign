@@ -490,3 +490,9 @@ body .site-header .header-cta {
   max-height: none;
   margin-inline: 0;
 }
+
+/* The before-treatment card stands alone: cap its width so it reads as a
+   single calm notice rather than a stretched grid cell. */
+.care-grid--before {
+  grid-template-columns: minmax(0, 460px);
+}
