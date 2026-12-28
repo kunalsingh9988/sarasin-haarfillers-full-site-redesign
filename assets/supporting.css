@@ -6,12 +6,9 @@
 
 .support-page .hero.editorial-hero {
   gap: clamp(24px, 5vw, 72px);
-  margin: clamp(12px, 2vw, 30px) auto 0;
+  margin: 0 auto;
   padding: clamp(24px, 5vw, 72px) 0;
   width: calc(100% - 2 * var(--site-gutter));
-  background: var(--support-light);
-  box-shadow: inset 0 0 0 1px var(--support-line);
-  border-radius: var(--radius-surface);
 }
 
 .support-page .editorial-hero.hero h1 {
