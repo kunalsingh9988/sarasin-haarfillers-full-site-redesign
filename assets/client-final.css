@@ -330,16 +330,22 @@ body .site-header .header-cta {
   margin: 0;
 }
 
+.result-rail-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
 .result-rail-track {
   display: flex;
   gap: 14px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
+  scrollbar-width: none;
   padding: 0 0 12px;
   max-width: 100%;
-  mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
 }
+.result-rail-track::-webkit-scrollbar { display: none; }
 
 .result-rail-item {
   flex: 0 0 clamp(215px, 26%, 300px);
