@@ -319,7 +319,8 @@ a:is(
   .button-text,
   .home-preview-heading > .inline-link,
   .audience-price > .wf-link,
-  :is(.consult-actions, .wf-actions, .local-actions, .hair-feedback-actions) > :not(.button-primary)
+  :is(.consult-actions, .wf-actions, .local-actions, .hair-feedback-actions) > :not(.button-primary),
+  .team-doctor-panel .inline-link
 ) {
   display: inline-flex;
   align-items: center;
@@ -341,7 +342,8 @@ a:is(
   .button-text,
   .home-preview-heading > .inline-link,
   .audience-price > .wf-link,
-  :is(.consult-actions, .wf-actions, .local-actions, .hair-feedback-actions) > :not(.button-primary)
+  :is(.consult-actions, .wf-actions, .local-actions, .hair-feedback-actions) > :not(.button-primary),
+  .team-doctor-panel .inline-link
 ):hover {
   box-shadow: inset 0 0 0 1px var(--forest);
 }
