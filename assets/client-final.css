@@ -662,7 +662,8 @@ body .site-header .header-cta {
   height: 100%;
   max-height: none;
   aspect-ratio: 1;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center 42%;
   display: block;
 }
 .route-sarasin-clinic .mini .places-grid a { padding-bottom: 14px; }

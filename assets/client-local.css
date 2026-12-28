@@ -92,7 +92,7 @@
   padding: clamp(15px,3vw,28px) var(--site-gutter);
 }
 .local-opening h1 { font-size: clamp(30px,5vw,55px); line-height: 1.08; }
-.local-opening img { width: 100%; max-height: 320px; object-fit: contain; border-radius: 16px; }
+.local-opening img { width: 100%; max-height: 320px; object-fit: cover; object-position: center 42%; border-radius: 16px; }
 .local-text p { max-width: 75ch; }
 .local-text h2 { margin: 20px 0 5px; font-size: clamp(23px,3vw,32px); }
 .local-text p,.local-map-panel p { line-height: 1.55; }
