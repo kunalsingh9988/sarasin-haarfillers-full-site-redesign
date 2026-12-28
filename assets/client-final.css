@@ -584,6 +584,7 @@ body .site-header .header-cta {
 }
 
 .faq-directory-groups .blog-topic { margin-top: 0; scroll-margin-top: 110px; }
+.faq-directory-groups > section { scroll-margin-top: 110px; }
 .faq-directory .blog-card { scroll-margin-top: 110px; }
 .faq-directory .blog-topics { margin-top: 4px; }
 
