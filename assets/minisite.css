@@ -120,12 +120,17 @@
 }
 .mini .mini-library .video-preview {
   flex: 0 0 clamp(206px, 22%, 268px);
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   scroll-snap-align: start;
   background: transparent;
   padding: 0;
 }
-.mini .mini-library .video-preview-media { aspect-ratio: 1.4; height: auto; border-radius: 14px; }
+.mini .mini-library .video-preview strong {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.mini .mini-library .video-preview-media { aspect-ratio: 1.4; width: 100%; height: auto; border-radius: 14px; }
 .mini .mini-library .video-preview strong { font-size: 17px; line-height: 1.3; margin-top: 10px; }
 .mini .mini-library .video-preview-description:not(.video-dialog-description) { display: none; }
 .route-videos .mini .mini-library .video-preview-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(230px,100%),1fr)); gap: 24px 16px; }
