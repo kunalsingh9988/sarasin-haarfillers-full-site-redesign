@@ -587,6 +587,7 @@ body .site-header .header-cta {
 .faq-directory-groups {
   width: min(100%, 1180px);
   margin-inline: auto;
+  margin-top: 40px;
 }
 
 .faq-directory-groups .blog-topic { margin-top: 0; scroll-margin-top: 110px; }
@@ -609,7 +610,7 @@ body .site-header .header-cta {
   font-size: var(--hero-subheading-size);
 }
 
-.faq-directory-groups > section + section { margin-top: clamp(20px, 3vw, 38px); }
+.faq-directory-groups > section + section { margin-top: 64px; }
 .faq-directory-groups h2 {
   margin: 0 0 8px;
   font: 650 clamp(20px, 2vw, 26px)/1.2 Manrope, sans-serif;
