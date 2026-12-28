@@ -202,7 +202,7 @@ details[open] .disclosure-minus { display: inline-block; }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
 @media (max-width: 800px) {
-  :root { --hero-title-size: clamp(36px, 8.5vw, 58px); }
+  :root { --hero-title-size: clamp(36px, 8.5vw, 58px); --site-gutter: 16px; }
   .source-content { overflow-wrap: anywhere; }
   .module-heading h2,
   .closing h2 { max-width: none; }

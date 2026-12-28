@@ -2,3 +2,4 @@
 .vercel
 .taste-skill
 __pycache__/
+.env*
