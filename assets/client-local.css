@@ -96,6 +96,19 @@
 .local-text p { max-width: 75ch; }
 .local-text h2 { margin: 20px 0 5px; font-size: clamp(23px,3vw,32px); }
 .local-text p,.local-map-panel p { line-height: 1.55; }
+.local-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.local-card {
+  background: #fff;
+  border: 1px solid #cbd9cf;
+  border-radius: 18px;
+  padding: clamp(22px,3vw,34px);
+  display: flex;
+  flex-direction: column;
+}
+.local-card h2 { margin: 0 0 10px; font-size: clamp(21px,2.4vw,28px); letter-spacing: -.02em; line-height: 1.15; }
+.local-card p { margin: 0 0 18px; color: var(--muted); }
+.local-card > :last-child { margin-top: auto; }
+.local-card .local-actions { margin-bottom: 0; }
 .local-map-panel iframe { width: 100%; min-height: 240px; border: 0; border-radius: 16px; }
 .local-map-panel address { font-style: normal; font-weight: 700; }
 .local-actions { display: flex; flex-wrap: wrap; gap: 10px 15px; align-items: center; }
@@ -106,7 +119,7 @@
 .medical-byline a { text-decoration: underline; text-underline-offset: 2px; }
 
 @media (max-width: 720px) {
-  .local-opening,.local-map-panel,.editorial-article-layout { grid-template-columns: minmax(0,1fr); }
+  .local-opening,.local-map-panel,.editorial-article-layout,.local-grid { grid-template-columns: minmax(0,1fr); }
   .editorial-article-sidebar { position: static; }
   .team-doctor-panel { padding-block: 12px; }
   .hair-topic-panel { margin-block: 14px; }
