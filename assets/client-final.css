@@ -549,11 +549,19 @@ body .site-header .header-cta {
 }
 
 .faq-directory-intro,
-.faq-directory-groups,
 .faq-directory-blog {
   width: min(100%, 920px);
   margin-inline: auto;
 }
+
+.faq-directory-groups {
+  width: min(100%, 1180px);
+  margin-inline: auto;
+}
+
+.faq-directory-groups .blog-topic { margin-top: 0; scroll-margin-top: 110px; }
+.faq-directory .blog-card { scroll-margin-top: 110px; }
+.faq-directory .blog-topics { margin-top: 4px; }
 
 .faq-directory-intro h1 {
   max-width: 20ch;
