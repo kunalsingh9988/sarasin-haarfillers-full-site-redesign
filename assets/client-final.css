@@ -622,10 +622,9 @@ body .site-header .header-cta {
   height: 100%;
   max-height: none;
   aspect-ratio: 1;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
-.clinic-photo--latem img { transform: scale(1.49); }
 .route-sarasin-clinic .mini .places-grid a { padding-bottom: 14px; }
 .route-sarasin-clinic .mini .places-grid :is(h3,p) { padding-inline: 14px; }
 .route-sarasin-clinic .mini .places-grid h3 { margin-block: 12px 4px; font-size: clamp(18px, 2.4vw, 27px); }
