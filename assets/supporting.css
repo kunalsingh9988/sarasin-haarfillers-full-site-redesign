@@ -339,6 +339,20 @@
 }
 .reading-flow .support-panel-copy > :is(h2,h3):first-child { max-width: 28ch; }
 
+/* Kennisbank article components (migrated content) */
+.support-page .kb-facts { margin: 10px 0 30px; }
+.kb-jumps { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 30px; }
+.kb-cta { margin: 18px 0 30px; }
+.kb-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin: 14px 0 34px; }
+.kb-gallery > img { width: 100%; height: auto; margin: 0; border-radius: var(--radius-media); }
+.kb-video { display: block; text-decoration: none; border: 1px solid var(--support-line); border-radius: var(--radius-media); overflow: hidden; background: #fff; color: var(--forest); }
+.kb-video-media { position: relative; display: block; }
+.kb-video-media img { width: 100%; aspect-ratio: 16/9; object-fit: cover; margin: 0; display: block; }
+.kb-video-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.kb-video-play::before { content: ""; width: 52px; height: 52px; border-radius: 50%; background: rgba(16, 39, 31, .8); position: absolute; }
+.kb-video-play::after { content: ""; border-left: 16px solid #fff; border-block: 10px solid transparent; margin-left: 4px; z-index: 1; }
+.kb-video-title { display: block; padding: 12px 14px; font-size: 13px; font-weight: 600; line-height: 1.45; }
+
 .route-voor-en-na .results-feature { --wf-pad: clamp(36px, 6vw, 84px); }
 .route-voor-en-na .result-hero-photo img { max-height: 470px; }
 .result-jumps > div { overflow-x: auto; }
