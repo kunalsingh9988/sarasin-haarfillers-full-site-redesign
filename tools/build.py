@@ -23,6 +23,7 @@ from desktop_revision import apply_desktop_revision
 from client_review_round import apply_client_review_round
 from client_compact import apply_client_compact
 from client_dec26 import apply_dec26
+from team_roster import apply_team_roster
 from client_local import apply_client_local, build_local_pages
 from client_final import apply_client_final
 from scope_design import PRIORITY_PATHS, apply_site_design, footer_navigation, refresh_footer
@@ -1220,6 +1221,7 @@ def main():
     build_local_pages()
     build_minisite()
     apply_dec26(ROOT)
+    apply_team_roster(ROOT)
     print(f"Built {len(results)} routes; downloaded {len(list(ASSETS.iterdir()))} source images")
 
 
